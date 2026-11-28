@@ -14,8 +14,8 @@ description_de: "2022 – DEPARTURE – RÄUME III, Gruppenausstellung im Rahme
   Nicolai und Florentina Holzinger."
 description_en: "2022 – DEPARTURE – RÄUME III, group exhibition as part of
   BERLIN ART WEEK, former air cargo terminal at Tegel Airport, Berlin. Artistic
-  direction and initiator: Alina Mann. Featuring Jonathan Meese, Olaf Nicolai,
-  and Florentina Holzinger."
+  direction and initiator: Alina Mann.With Jonathan Meese, Olaf Nicolai, and
+  Florentina Holzinger, among others."
 cover_image: /uploads/digitaslvoid.jpg
 gallery_images:
   - /uploads/476839065_1164595885668486_1642280200836958602_n.jpg
