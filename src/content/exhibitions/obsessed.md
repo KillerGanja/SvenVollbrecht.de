@@ -14,7 +14,7 @@ description_de: 2026 - Obsessed, Gruppenausstellung, Art Gallery Zielinski &
 description_en: 2026 - Obsessed, Group Exhibition, Art Gallery Zielinski &
   Rozen, Berlin. With Mikhail Gulin,Anna Nezhnaya, Nicholas „Keinom“ Ganz, among
   others.
-cover_image: /uploads/760872e6-6dfc-4fbd-bb06-5073cdb4a13e.jpg
+cover_image: /uploads/bildschirmfoto-2026-11-05-um-01.10.20.png
 gallery_images:
   - /uploads/bildschirmfoto-2026-11-05-um-01.10.20.png
   - /uploads/760872e6-6dfc-4fbd-bb06-5073cdb4a13e.jpg
