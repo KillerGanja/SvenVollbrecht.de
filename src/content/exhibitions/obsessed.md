@@ -5,8 +5,8 @@ order: 9999
 year: 2026
 venue_de: Art Gallery by Zielinski & Rozen
 venue_en: Art Gallery by Zielinski & Rozen
-city_de: Berlin
-city_en: Berlin
+city_de: Berlin, Deutschland
+city_en: Berlin, Germany
 period_de: Gruppenausstellung
 period_en: Group Show
 cover_image: /uploads/760872e6-6dfc-4fbd-bb06-5073cdb4a13e.jpg
