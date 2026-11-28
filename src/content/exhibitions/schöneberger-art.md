@@ -4,16 +4,15 @@ slug: schoeneberger-art
 year: 2024
 venue_de: Haus am Kleistpark
 venue_en: ""
-city_de: Berlin
-city_en: ""
+city_de: Berlin, Deutschland
+city_en: Berlin, Germany
 period_de: Gruppenausstellung
-period_en: Group Show
-description_de: 2024 – schöneberger art, kuratierte Gruppenausstellung, Haus am
-  Kleistpark, Berlin. Mit Sophia Tabatadze, Angela Zumpe und Eva Marie
-  Kreutzberger.
-description_en: 2024 – schöneberger art, curated group exhibition, Haus am
-  Kleistpark, Berlin. With Sophia Tabatadze, Angela Zumpe, and Eva Marie
-  Kreutzberger, among others.
+period_en: Group Exhibition
+description_de: 2024 – schöneberger art, Gruppenausstellung, Haus am Kleistpark,
+  Berlin. Mit Sophia Tabatadze, Angela Zumpe und Eva Marie Kreutzberger.
+description_en: 2024 – schöneberger art, Group Exhibition, Haus am Kleistpark,
+  Berlin. With Sophia Tabatadze, Angela Zumpe, and Eva Marie Kreutzberger, among
+  others.
 cover_image: /uploads/011.jpg
 gallery_images:
   - /uploads/bildschirmfoto-2026-11-05-um-01.49.08.png
