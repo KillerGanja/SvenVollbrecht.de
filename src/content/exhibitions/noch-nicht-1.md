@@ -13,7 +13,7 @@ description_de: 2025 – NOCH NICHT, künstlerische Abschlusspräsentation der
 description_en: 2025 – NOCH NICHT, final artistic presentation at
   NOTAGALLERY,  Berlin. With Ivan Gette, Anna Borowy, Luca Giuseppe Gennaro,
   among others.
-cover_image: /uploads/fareweel-party-poster-finalisimo.jpg
+cover_image: /uploads/1.jpeg
 gallery_images:
   - /uploads/1.jpeg
   - /uploads/02.jpg
