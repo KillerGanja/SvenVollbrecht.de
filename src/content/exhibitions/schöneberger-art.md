@@ -8,11 +8,8 @@ city_de: Berlin, Deutschland
 city_en: Berlin, Germany
 period_de: Gruppenausstellung
 period_en: Group Exhibition
-description_de: 2024 – schöneberger art, Gruppenausstellung, Haus am Kleistpark,
-  Berlin. Mit Sophia Tabatadze, Angela Zumpe und Eva Marie Kreutzberger.
-description_en: 2024 – schöneberger art, Group Exhibition, Haus am Kleistpark,
-  Berlin. With Sophia Tabatadze, Angela Zumpe, and Eva Marie Kreutzberger, among
-  others.
+description_de: Mit Sophia Tabatadze, Angela Zumpe und Eva Marie Kreutzberger.
+description_en: With Sophia Tabatadze, Angela Zumpe, and Eva Marie Kreutzberger, among others.
 cover_image: /uploads/bildschirmfoto-2026-11-05-um-01.49.08.png
 gallery_images:
   - /uploads/bildschirmfoto-2026-11-05-um-01.49.08.png
