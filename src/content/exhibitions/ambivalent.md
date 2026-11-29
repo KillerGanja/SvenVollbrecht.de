@@ -12,7 +12,6 @@ description_de: Mit u.a. Marcel Schwittlick, Johanna Keimeyer und Jae-Hong Ahn.
 description_en: With Marcel Schwittlick, Johanna Keimeyer, and Jae-Hong Ahn, among others,
 cover_image: /uploads/ambivalnet.jpg
 gallery_images:
-  - /uploads/ambivalent_flyer01.jpg
   - /uploads/002.jpg
   - /uploads/circle011.jpg
   - /uploads/circle012.jpg
