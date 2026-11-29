@@ -8,12 +8,8 @@ city_de: Berlin, Deutschland
 city_en: Berlin, Germany
 period_de: Gruppenausstellung
 period_en: Group Exhibition
-description_de: 2023 – TIME IS RUNNING OUT, Gruppenausstellung, NOTAGALLERY,
-  Berlin. Kuratiert von Ivan Gette. Mit Benyamin Reich, Thomas Kierok und Luca
-  Giuseppe Gennaro.
-description_en: 2023 – TIME IS RUNNING OUT, Group Exhibition, NOTAGALLERY,
-  Berlin. Curated by Ivan Gette. With Benyamin Reich, Thomas Kierok, and Luca
-  Giuseppe Gennaro, among others.
+description_de: Mit Benyamin Reich, Thomas Kierok und Luca Giuseppe Gennaro.
+description_en: With Benyamin Reich, Thomas Kierok, and Luca Giuseppe Gennaro, among others.
 cover_image: /uploads/6509ec73cded54efd44d61f2_timeisrunningout_nag_72dpi_0-p-800.jpg
 gallery_images:
   - /uploads/6509ec73cded54efd44d61f2_timeisrunningout_nag_72dpi_0-p-800.jpg
