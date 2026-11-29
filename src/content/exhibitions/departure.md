@@ -12,7 +12,6 @@ description_de: Mit u.a. Jonathan Meese, Olaf Nicolai, Florentina Holzinger.
 description_en: With Jonathan Meese, Olaf Nicolai, Florentina Holzinger, among others.
 cover_image: /uploads/depature.jpg
 gallery_images:
-  - /uploads/476839065_1164595885668486_1642280200836958602_n.jpg
   - /uploads/digitalvois001-2.jpg
   - /uploads/digital-void05.jpg
 lang: de
