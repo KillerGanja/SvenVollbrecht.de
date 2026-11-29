@@ -13,7 +13,6 @@ description_de: Mit u. a. Mikhail Gulin, Anna Nezhnaya, Nicholas „Keinom“ Ga
 description_en: With Mikhail Gulin, Anna Nezhnaya, Nicholas „Keinom“ Ganz, among others.
 cover_image: /uploads/bildschirmfoto-2026-11-05-um-01.10.20.png
 gallery_images:
-  - /uploads/bildschirmfoto-2026-11-05-um-01.10.20.png
   - /uploads/760872e6-6dfc-4fbd-bb06-5073cdb4a13e.jpg
   - /uploads/albtraum13.jpg
   - /uploads/albtraum11.jpg
