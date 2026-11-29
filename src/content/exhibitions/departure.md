@@ -8,8 +8,8 @@ city_de: Berlin, Deutschland
 city_en: Berlin, Germany
 period_de: Gruppenausstellung
 period_en: Group Exhibition
-description_de: Mit u.a. Jonathan Meese, Olaf Nicolai, Florentina Holzinger.
-description_en: With Jonathan Meese, Olaf Nicolai, Florentina Holzinger, among others.
+description_de: ""
+description_en: ""
 cover_image: /uploads/depature.jpg
 gallery_images:
   - /uploads/digitalvois001-2.jpg
