@@ -10,7 +10,7 @@ period_de: Gruppenausstellung
 period_en: Group Exhibition
 description_de: Mit u.a. Stephan van Kuyk, Anne Bengard, Emiliano Ezequiel Soraire.
 description_en: With Stephan van Kuyk, Anne Bengard, Emiliano Ezequiel Soraire, among others.
-cover_image: /uploads/img_8636.jpg
+cover_image: /uploads/xartist.jpg
 gallery_images:
   - /uploads/img_8636.jpg
   - /uploads/trust12.jpg
