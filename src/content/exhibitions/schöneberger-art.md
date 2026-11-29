@@ -8,8 +8,8 @@ city_de: Berlin, Deutschland
 city_en: Berlin, Germany
 period_de: Gruppenausstellung
 period_en: Group Exhibition
-description_de: Mit Sophia Tabatadze, Angela Zumpe und Eva Marie Kreutzberger.
-description_en: With Sophia Tabatadze, Angela Zumpe, and Eva Marie Kreutzberger, among others.
+description_de: ""
+description_en: ""
 cover_image: /uploads/schoenbergerart.jpg
 gallery_images:
   - /uploads/011.jpg
