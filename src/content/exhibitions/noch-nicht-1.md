@@ -8,11 +8,8 @@ city_de: Berlin, Deutschland
 city_en: Berlin, Germany
 period_de: Gruppenausstellung
 period_en: Group Exhibition
-description_de: 2025 – NOCH NICHT, künstlerische Abschlusspräsentation der
-  NOTAGALLERY, Berlin. Mit u.a. Ivan Gette, Anna Borowy, Luca Giuseppe Gennaro.
-description_en: 2025 – NOCH NICHT, final artistic presentation at
-  NOTAGALLERY,  Berlin. With Ivan Gette, Anna Borowy, Luca Giuseppe Gennaro,
-  among others.
+description_de: Mit u.a. Ivan Gette, Anna Borowy, Luca Giuseppe Gennaro.
+description_en: With Ivan Gette, Anna Borowy, Luca Giuseppe Gennaro, among others.
 cover_image: /uploads/1.jpeg
 gallery_images:
   - /uploads/1.jpeg
