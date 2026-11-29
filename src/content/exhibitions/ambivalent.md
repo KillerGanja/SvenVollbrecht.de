@@ -8,8 +8,8 @@ city_de: Berlin, Deutschland
 city_en: Berlin, Germany
 period_de: Gruppennausstellung
 period_en: Group Exhibition
-description_de: Mit u.a. Marcel Schwittlick, Johanna Keimeyer und Jae-Hong Ahn.
-description_en: With Marcel Schwittlick, Johanna Keimeyer, and Jae-Hong Ahn, among others,
+description_de: ""
+description_en: ""
 cover_image: /uploads/ambivalnet.jpg
 gallery_images:
   - /uploads/002.jpg
