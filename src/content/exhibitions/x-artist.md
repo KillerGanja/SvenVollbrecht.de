@@ -8,9 +8,8 @@ city_de: Berlin, Deutschland
 city_en: Berlin, Germany
 period_de: Gruppenausstellung
 period_en: Group Exhibition
-description_de: "###### Mit u.a. Stephan van Kuyk, Anne Bengard, Emiliano Ezequiel Soraire."
-description_en: "###### With Stephan van Kuyk, Anne Bengard, Emiliano Ezequiel
-  Soraire, among others."
+description_de: ""
+description_en: ""
 cover_image: /uploads/xartist.jpg
 gallery_images:
   - /uploads/trust12.jpg
