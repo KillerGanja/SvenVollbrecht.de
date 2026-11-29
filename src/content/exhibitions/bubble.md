@@ -11,5 +11,5 @@ period_de: Gruppenausstellung
 period_en: Group Exhibition
 description_de: Mit u. a. Hana Pera Aoake, Clara Hanzal, Robert Herrmann.
 description_en: With Hana Pera Aoake, Clara Hanzal, Robert Herrmann, among others.
-cover_image: /uploads/neuebaeckerei.jpg
+cover_image: /uploads/bubble_neuebäckerei.jpg
 ---
