@@ -8,9 +8,8 @@ city_de: Berlin, Deutschland
 city_en: Berlin, Germany
 period_de: Gruppenausstellung
 period_en: Group Exhibition
-description_de: Mit Künstlerinnen und Künstlern wie Margret Eicher, Rozbeh
-  Asmani und Dagmar Varady.
-description_en: With Margret Eicher, Rozbeh Asmani, Dagmar Varady, among others.
+description_de: ""
+description_en: ""
 cover_image: /uploads/berlain.jpg
 gallery_images:
   - /uploads/signs012.jpg
