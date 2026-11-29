@@ -10,7 +10,7 @@ period_de: Gruppenausstellung
 period_en: Group Exhibition
 description_de: Mit Sophia Tabatadze, Angela Zumpe und Eva Marie Kreutzberger.
 description_en: With Sophia Tabatadze, Angela Zumpe, and Eva Marie Kreutzberger, among others.
-cover_image: /uploads/6729077700ac77907690a8a6_1-2024-10-07-pro-einladung-schöneberger-art-web-1.png
+cover_image: /uploads/schoenbergerart.jpg
 gallery_images:
   - /uploads/bildschirmfoto-2026-11-05-um-01.49.08.png
   - /uploads/011.jpg
