@@ -12,7 +12,6 @@ description_de: Mit Sophia Tabatadze, Angela Zumpe und Eva Marie Kreutzberger.
 description_en: With Sophia Tabatadze, Angela Zumpe, and Eva Marie Kreutzberger, among others.
 cover_image: /uploads/schoenbergerart.jpg
 gallery_images:
-  - /uploads/bildschirmfoto-2026-11-05-um-01.49.08.png
   - /uploads/011.jpg
   - /uploads/032.jpg
   - /uploads/013.jpg
