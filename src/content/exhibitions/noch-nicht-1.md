@@ -8,8 +8,8 @@ city_de: Berlin, Deutschland
 city_en: Berlin, Germany
 period_de: Gruppenausstellung
 period_en: Group Exhibition
-description_de: Mit u.a. Ivan Gette, Anna Borowy, Luca Giuseppe Gennaro.
-description_en: With Ivan Gette, Anna Borowy, Luca Giuseppe Gennaro, among others.
+description_de: ""
+description_en: ""
 cover_image: /uploads/1.jpeg
 gallery_images:
   - /uploads/02.jpg
