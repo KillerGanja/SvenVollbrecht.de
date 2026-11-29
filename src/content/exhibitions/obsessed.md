@@ -9,8 +9,8 @@ city_de: Berlin, Deutschland
 city_en: Berlin, Germany
 period_de: Gruppenausstellung
 period_en: Group Exhibition
-description_de: Mit u. a. Mikhail Gulin,Anna Nezhnaya, Nicholas „Keinom“ Ganz.
-description_en: With Mikhail Gulin,Anna Nezhnaya, Nicholas „Keinom“ Ganz, among others.
+description_de: Mit u. a. Mikhail Gulin, Anna Nezhnaya, Nicholas „Keinom“ Ganz.
+description_en: With Mikhail Gulin, Anna Nezhnaya, Nicholas „Keinom“ Ganz, among others.
 cover_image: /uploads/bildschirmfoto-2026-11-05-um-01.10.20.png
 gallery_images:
   - /uploads/bildschirmfoto-2026-11-05-um-01.10.20.png
