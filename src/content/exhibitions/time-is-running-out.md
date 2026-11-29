@@ -8,8 +8,8 @@ city_de: Berlin, Deutschland
 city_en: Berlin, Germany
 period_de: Gruppenausstellung
 period_en: Group Exhibition
-description_de: Mit Benyamin Reich, Thomas Kierok und Luca Giuseppe Gennaro.
-description_en: With Benyamin Reich, Thomas Kierok, and Luca Giuseppe Gennaro, among others.
+description_de: ""
+description_en: ""
 cover_image: /uploads/6509ec73cded54efd44d61f2_timeisrunningout_nag_72dpi_0-p-800.jpg
 gallery_images:
   - /uploads/2fe71477-eab4-44d9-a06a-3f1b53f0e930_1_105_c.jpeg
