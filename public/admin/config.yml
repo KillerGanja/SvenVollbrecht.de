@@ -76,6 +76,28 @@ collections:
               value_field: "slug"
               display_fields: ["title"]
 
+  # REIHENFOLGE DER AUSSTELLUNGEN (eine einzige Datei, Einträge per Drag & Drop sortierbar)
+  - name: "exhibitions_order"
+    label: "Reihenfolge der Ausstellungen"
+    files:
+      - label: "Reihenfolge der Ausstellungen"
+        name: "order"
+        file: "src/content/ui/exhibitions-order.json"
+        fields:
+          - label: "Ausstellungen (oberste Ausstellung erscheint zuerst – zum Sortieren am Griff ziehen)"
+            name: "exhibitions"
+            widget: "list"
+            add_to_top: true
+            summary: "{{fields.exhibition}}"
+            field:
+              label: "Ausstellung"
+              name: "exhibition"
+              widget: "relation"
+              collection: "exhibitions"
+              search_fields: ["title"]
+              value_field: "slug"
+              display_fields: ["title"]
+
   # AUSSTELLUNGEN (Exhibitions)
   - name: "exhibitions"
     label: "Ausstellungen"
@@ -88,7 +110,9 @@ collections:
     fields:
       - { label: "Titel", name: "title", widget: "string" }
       - { label: "Slug", name: "slug", widget: "string", hint: "Adresse der Seite. Nach dem Anlegen nicht mehr ändern. Nur Kleinbuchstaben, Ziffern und Bindestrich; Umlaute ausschreiben (ae, oe, ue, ss); keine Leerzeichen.", pattern: ['^[a-z0-9]+(-[a-z0-9]+)*$', "Nur Kleinbuchstaben, Ziffern und Bindestrich. Umlaute ausschreiben (ae, oe, ue, ss), keine Leerzeichen."] }
-      - { label: "Reihenfolge", name: "order", widget: "number", required: false, default: 9999 }
+      # Die Reihenfolge wird jetzt unter "Reihenfolge der Ausstellungen" per Drag & Drop festgelegt.
+      # Das Feld bleibt versteckt erhalten (Fallback für Ausstellungen, die nicht in der Liste stehen).
+      - { label: "Reihenfolge (alt)", name: "order", widget: "hidden", required: false, default: 9999 }
       - { label: "Jahr", name: "year", widget: "number", required: false }
       - { label: "Veranstaltungsort (DE)", name: "venue_de", widget: "string" }
       - { label: "Veranstaltungsort (EN)", name: "venue_en", widget: "string", required: false }

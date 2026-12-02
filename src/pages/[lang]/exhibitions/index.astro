@@ -3,6 +3,7 @@ import Layout from "../../../layouts/Layout.astro";
 import { pageDescription } from "../../../utils/seo";
 import { t } from "../../../utils/i18n";
 import ResponsiveImage from "../../../components/ResponsiveImage.astro";
+import orderData from "../../../content/ui/exhibitions-order.json";
 
 export function getStaticPaths() {
     return [{ params: { lang: "de" } }, { params: { lang: "en" } }];
@@ -10,27 +11,50 @@ export function getStaticPaths() {
 
 const { lang } = Astro.params;
 
-const entries = Object.values(
+const entries = Object.entries(
     import.meta.glob<any>("../../../content/exhibitions/*.md", {
         eager: true,
     }),
 );
 
+// Reihenfolge aus dem Admin ("Reihenfolge der Ausstellungen"): Liste von Slugs.
+// Verglichen wird ohne Groß-/Kleinschreibung und ohne Leerzeichen am Rand.
+// Zur Sicherheit passen auch Titel und Dateiname.
+const norm = (value: unknown) => String(value ?? "").trim().toLowerCase();
+const position = new Map<string, number>();
+(orderData?.exhibitions ?? []).map(norm).forEach((key, i) => {
+    if (!position.has(key)) position.set(key, i);
+});
+
 const exhibitions = entries
-    .map((entry) => ({
-        ...entry.frontmatter,
-        title: entry.frontmatter.title,
-        venue:
-            entry.frontmatter[`venue_${lang}`] ||
-            entry.frontmatter.venue_de ||
-            "",
-        city:
-            entry.frontmatter[`city_${lang}`] ||
-            entry.frontmatter.city_de ||
-            "",
-        url: `/${lang}/exhibitions/${entry.frontmatter.slug}/`,
-    }))
+    .map(([path, entry]) => {
+        const fileId = path.split("/").pop()?.replace(/\.md$/, "");
+        const pos = [entry.frontmatter.slug, entry.frontmatter.title, fileId]
+            .map(norm)
+            .map((key) => position.get(key))
+            .find((p) => p !== undefined);
+        return {
+            ...entry.frontmatter,
+            title: entry.frontmatter.title,
+            venue:
+                entry.frontmatter[`venue_${lang}`] ||
+                entry.frontmatter.venue_de ||
+                "",
+            city:
+                entry.frontmatter[`city_${lang}`] ||
+                entry.frontmatter.city_de ||
+                "",
+            url: `/${lang}/exhibitions/${entry.frontmatter.slug}/`,
+            pos,
+        };
+    })
     .sort((a, b) => {
+        // Beide in der Liste: Reihenfolge der Liste
+        if (a.pos !== undefined && b.pos !== undefined) return a.pos - b.pos;
+        // Neue Ausstellung (nicht in der Liste) steht vor allen sortierten
+        if (a.pos === undefined && b.pos !== undefined) return -1;
+        if (a.pos !== undefined && b.pos === undefined) return 1;
+        // Beide neu: Fallback wie bisher (order, dann Jahr absteigend)
         const orderA = a.order ?? 9999;
         const orderB = b.order ?? 9999;
         if (orderA !== orderB) return orderA - orderB;
