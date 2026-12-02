@@ -1,6 +1,5 @@
 {
   "exhibitions": [
-    "x-artist",
     "bubble",
     "obsessed",
     "artverseunderground",
@@ -8,6 +7,7 @@
     "schoeneberger-art",
     "ambivalent",
     "berlain",
+    "x-artist",
     "time-is-running-out",
     "departure"
   ]
