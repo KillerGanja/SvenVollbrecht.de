@@ -1,7 +1,7 @@
 ---
 title: X-Artist
 slug: x-artist
-order: 8
+order: 3
 year: 2023
 venue_de: PRACHTSAAL
 venue_en: ""
