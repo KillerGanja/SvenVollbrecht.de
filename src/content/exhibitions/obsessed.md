@@ -15,5 +15,4 @@ cover_image: /uploads/bildschirmfoto-2026-11-05-um-01.10.20.png
 gallery_images:
   - /uploads/760872e6-6dfc-4fbd-bb06-5073cdb4a13e.jpg
   - /uploads/albtraum13.jpg
-  - /uploads/albtraum11.jpg
 ---
