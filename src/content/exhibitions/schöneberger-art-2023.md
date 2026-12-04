@@ -9,7 +9,7 @@ city_de: Berlin, Deutschland
 city_en: Berlin, Germany
 period_de: Gruppenausstellung
 period_en: Group Exhibition
-cover_image: /uploads/sb10.jpg
+cover_image: /uploads/sp.jpg
 gallery_images:
   - /uploads/sb01.jpg
   - /uploads/sb08.jpg
