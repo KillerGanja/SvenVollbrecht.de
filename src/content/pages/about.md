@@ -1,8 +1,12 @@
 ---
 title: Über
 body_de: >-
-  Ich mache Kunst, weil ich zwanzig Jahre für andere gesprochen habe und jetzt
-  an der Reihe bin, für mich zu sprechen.
+  
+
+  **Künstler-Statement**
+
+
+  Ich mache Kunst, weil ich zwanzig Jahre für andere gesprochen habe und jetzt an der Reihe bin, für mich zu sprechen.
 
 
   Ich komme aus der kommerziellen Fotografie und Regie. Davor habe ich Drucker gelernt. Handwerk liegt mir nahe. 2022 habe ich die Auftragsarbeit hinter mir gelassen, um Dinge zu bauen, die meine eigenen sind. Seitdem ohne Unterbrechung. Was mir an Ausbildung fehlt, ersetze ich durch genaues Hinsehen und die Bereitschaft, jedes Handwerk zu lernen, das eine Idee verlangt.
@@ -40,8 +44,12 @@ body_de: >-
 
   Weitere Informationen: ***[Wikipedia](https://de.wikipedia.org/wiki/Sven_Vollbrecht), [Artfacts](https://artfacts.net/artist/sven-vollbrecht-de), [bbk berlin](https://www.bbk-berlin.de/mitglieder?name=Sven%20Vollbrecht#listitem-id-55001)***
 body_en: >-
-  I make art because I spent twenty years speaking for others and now it is my
-  turn to speak for myself.
+  
+
+  **Artist Statement**
+
+
+  I make art because I spent twenty years speaking for others and now it is my turn to speak for myself.
 
 
   I come from commercial photography and directing. Before that, I trained as a printer. Craft is close to me. In 2022 I left commissioned work behind to build things that are my own. I have not stopped since. What I lack in formal training, I make up for with close observation and the willingness to learn any craft an idea demands.
