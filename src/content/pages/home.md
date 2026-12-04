@@ -1,6 +1,6 @@
 ---
 title: Startseite
-image: /uploads/02a.jpg
+image: https://www.youtube.com/watch?v=_lOzHyirMl8
 body_de: |-
   # Konzeptkünstler aus Berlin.
   Installationen, Video, Readymade, partizipativ
