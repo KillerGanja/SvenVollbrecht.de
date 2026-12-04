@@ -1,6 +1,6 @@
 ---
 title: Startseite
-image: https://www.youtube.com/watch?v=_lOzHyirMl8
+image: ""
 body_de: |-
   # Konzeptkünstler aus Berlin.
   Installationen, Video, Readymade, partizipativ
