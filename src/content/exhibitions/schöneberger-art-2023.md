@@ -1,5 +1,5 @@
 ---
-title: Schöneberger Art 2023
+title: "Schöneberger Art "
 slug: schoenebergerart
 order: 9999
 year: 2023
