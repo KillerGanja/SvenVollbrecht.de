@@ -15,7 +15,7 @@ body_de: >-
 
   [Email ](mailto:studio@svenvollbrecht.de)| [Webseite](https://svenvollbrecht.de) | [Instagram](https://www.instagram.com/thevollbrecht/)
 body_en: >-
-  **STUDIO**\
+  **STUDIO**
 
 
   10829 Berlin
