@@ -1,6 +1,6 @@
 ---
 title: Startseite
-image: /uploads/signsweb.jpg
+image: /uploads/netz02a.jpg
 body_de: |-
   # Konzeptkünstler aus Berlin.
   Installationen, Video, Readymade, partizipativ
