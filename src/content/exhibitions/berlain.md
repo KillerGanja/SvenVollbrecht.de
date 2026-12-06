@@ -12,9 +12,8 @@ description_de: ""
 description_en: ""
 cover_image: /uploads/berlain.jpg
 gallery_images:
-  - /uploads/signs012.jpg
+  - /uploads/signsweb.jpg
   - /uploads/webseite-sven-vollbrecht.13.jpg
   - /uploads/signs-01.jpg
-  - /uploads/signs204.jpg
 lang: de
 ---
