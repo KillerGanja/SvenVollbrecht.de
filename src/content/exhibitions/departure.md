@@ -3,7 +3,7 @@ title: Departure
 slug: departure
 year: 2022
 venue_de: Berlin Art Week
-venue_en: ""
+venue_en: Berlin Art Week
 city_de: Berlin, Deutschland
 city_en: Berlin, Germany
 period_de: Gruppenausstellung
