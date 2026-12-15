@@ -1,5 +1,5 @@
 ---
-title: Haften
+title: HAFTEN
 slug: haften
 order: 9999
 year: 2026
