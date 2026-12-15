@@ -8,48 +8,42 @@ materials_en: chewing gum on a wooden chair
 dimensions_de: "57 × 38 × 35 cm, Sitzhöhe: 32 cm"
 dimensions_en: "23.6 × 15.7 × 13.8 in, Seat height:  13.8 in"
 description_de: >-
-  # HAFTEN (2026)
-
-
   *Partizipatorische Prozessarbeit*
 
 
-  Ein Stuhl wird zum materiellen Träger einer fortlaufenden kollektiven Handlung. Die Besucher:innen sind eingeladen, ihren eigenen gekauten Kaugummi auf dem Stuhl zu hinterlassen und dadurch aktiv an der Entstehung des Kunstwerks mitzuwirken.
+  In HAFTEN nutze ich einen Stuhl als materiellen Träger einer fortlaufenden kollektiven Handlung. Ich lade die Besucher:innen ein, ihren eigenen gekauten Kaugummi auf dem Stuhl zu hinterlassen und dadurch aktiv an der Entstehung und kontinuierlichen Veränderung des Kunstwerks mitzuwirken.
 
 
-  Durch die Wiederholung dieser alltäglichen, im öffentlichen Raum häufig als unangemessen empfundenen Handlung verändert sich das Objekt kontinuierlich. Individuelle Spuren verdichten sich zu einer kollektiven Oberfläche, in der die einzelne Handlung zunehmend in der Gesamtheit aufgeht.
+  Mich interessiert, wie eine alltägliche, im öffentlichen Raum häufig als unangemessen empfundene Handlung innerhalb eines künstlerischen Kontextes eine andere Bedeutung erhält. Durch die Wiederholung verdichten sich individuelle Spuren zu einer kollektiven Oberfläche, in der die einzelne Handlung zunehmend in der Gesamtheit aufgeht.
 
 
-  Der Titel HAFTEN verweist sowohl auf die physische Eigenschaft des Materials als auch auf Fragen nach Zugehörigkeit, Verantwortung und dem Hinterlassen persönlicher Spuren innerhalb einer Gemeinschaft.
+  Mit dem Titel HAFTEN verweise ich nicht nur auf die physische Eigenschaft des Materials, sondern auch auf Fragen nach Zugehörigkeit, Verantwortung und den Spuren, die wir als Individuen innerhalb einer Gemeinschaft hinterlassen.
 
 
-  Mit dem Wechsel zwischen unterschiedlichen gesellschaftlichen und institutionellen Räumen verändert sich nicht nur die materielle Beschaffenheit des Objekts, sondern auch sein sozialer und kultureller Kontext.
+  Indem ich die Arbeit durch unterschiedliche gesellschaftliche und institutionelle Räume wandern lasse, untersuche ich, wie sich neben ihrer materiellen Beschaffenheit auch ihre soziale und kulturelle Bedeutung verändert.
 
 
-  Die Arbeit beginnt im Dezember 2026 im Rahmen der Ausstellung BUBBLE in der Neuen Bäckerei in Wiesbaden. Sie ist weder an einen festen Ort noch an einen definierten Endzustand gebunden.
+  Ich initiierte die Arbeit im Dezember 2026 im Rahmen der Ausstellung BUBBLE in der Neuen Bäckerei in Wiesbaden. Bewusst binde ich sie weder an einen festen Ort noch an einen definierten Endzustand.
 
 
   Ihre Vollendung bleibt offen.
 description_en: >-
-  # HAFTEN (2026)
-
-
   *Participatory process-based artwork*
 
 
-  A chair becomes the material carrier of an ongoing collective action. Visitors are invited to leave their own chewed gum on the chair, actively contributing to the creation of the artwork.
+  In HAFTEN, I use a chair as the material carrier of an ongoing collective action. I invite visitors to leave their own chewed gum on the chair, actively contributing to the creation and continuous transformation of the artwork.
 
 
-  Through the repetition of this everyday gesture, often perceived as inappropriate in public spaces, the object undergoes continuous transformation. Individual traces accumulate into a collective surface in which each individual act gradually merges into the whole.
+  I am interested in how an everyday gesture, often perceived as inappropriate in public spaces, acquires a different meaning within an artistic context. Through repetition, individual traces accumulate into a collective surface in which each individual act gradually merges into the whole.
 
 
-  The German title HAFTEN refers both to the physical adhesive properties of the material and to questions of belonging, responsibility, and leaving personal traces within a community.
+  With the German title HAFTEN, I refer not only to the physical adhesive properties of the material, but also to questions of belonging, responsibility, and the traces we leave behind as individuals within a community.
 
 
-  As the work moves between different social and institutional spaces, not only its material composition changes, but also its social and cultural context.
+  By allowing the work to move between different social and institutional spaces, I explore how its meaning evolves alongside its material transformation.
 
 
-  The work begins in December 2026 as part of the exhibition BUBBLE at Neue Bäckerei in Wiesbaden, Germany. It is bound neither to a fixed location nor to a predetermined final state.
+  I initiated the work in December 2026 as part of the exhibition BUBBLE at Neue Bäckerei in Wiesbaden, Germany. I deliberately leave it without a fixed location or a predetermined final state.
 
 
   Its completion remains open.
