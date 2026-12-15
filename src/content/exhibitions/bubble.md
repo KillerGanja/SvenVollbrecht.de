@@ -12,4 +12,9 @@ period_en: Group Exhibition
 description_de: ""
 description_en: ""
 cover_image: /uploads/bubble_neuebäckerei.jpg
+gallery_images:
+  - /uploads/haften00.jpg
+  - /uploads/haften05.jpg
+  - /uploads/haften02.jpg
+  - /uploads/haften03.jpg
 ---
