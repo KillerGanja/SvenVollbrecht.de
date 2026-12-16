@@ -47,9 +47,9 @@ description_en: >-
 
 
   Its completion remains open.
-cover_image: /uploads/haften00.jpg
+cover_image: /uploads/holzstuhl-mit-dezenten-kaugummispuren.png
 display: slideshow
 gallery_images:
-  - /uploads/haften00.jpg
-  - /uploads/haften02.jpg
+  - /uploads/originaler-holz-kinderstuhl-im-schwarzen-studio.png
+  - /uploads/holzstuhl-mit-dezenten-kaugummispuren.png
 ---
