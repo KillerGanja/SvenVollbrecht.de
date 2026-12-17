@@ -125,7 +125,7 @@ body_en: >-
   [Wikipedia](https://de.wikipedia.org/wiki/Sven_Vollbrecht)
 
   Biographical Entry
-portfolio_de: /uploads/portfolio_sven_vollbrecht.pdf
+portfolio_de: /uploads/sven_vollbrecht_portfolio.pdf
 portfolio_en: /uploads/portfolio_sven_vollbrecht.pdf
 slug: about
 lang: de
