@@ -1,5 +1,5 @@
 ---
-title: "Neue Bäckerei Wiesbaden: Die eigene Bubble verlassen (DE) von VivArt"
+title: "Neue Bäckerei Wiesbaden: Die eigene Bubble verlassen (DE) "
 slug: bubble
 medium: VivArt
 date: 2026-12-07
