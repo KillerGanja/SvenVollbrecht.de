@@ -1,5 +1,5 @@
 ---
-title: "Neue Bäckerei: Ausstellung Bubble (DE) Stadt Wiesbaden"
+title: "Neue Bäckerei: Ausstellung Bubble (DE)"
 slug: wiesbaden-bubble
 medium: Stadt Wiesbaden
 date: 2026-12-02
