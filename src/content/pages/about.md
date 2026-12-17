@@ -42,7 +42,25 @@ body_de: >-
   Die Werke „Trust" und „#1" aus der Serie *Albtraum* befinden sich in der Privatsammlung von Wilhelm Siebert, Berlin.
 
 
-  Weitere Informationen: ***[Wikipedia](https://de.wikipedia.org/wiki/Sven_Vollbrecht), [Artfacts](https://artfacts.net/artist/sven-vollbrecht-de), [bbk berlin](https://www.bbk-berlin.de/mitglieder?name=Sven%20Vollbrecht#listitem-id-55001)***
+  **Mitgliedschaft**
+
+
+  [bbk berlin](https://www.bbk-berlin.de/mitglieder?name=Sven%20Vollbrecht#listitem-id-55001)\
+
+  Berufsverbandsmitgliedschaft
+
+
+  **Externe Profile** 
+
+
+  [ArtFacts](https://artfacts.net/artist/sven-vollbrecht-de)\
+
+  Ausstellungsdatenbank
+
+
+  [Wikipedia](https://de.wikipedia.org/wiki/Sven_Vollbrecht)\
+
+  Biografischer Eintrag
 body_en: >-
   
 
@@ -88,7 +106,25 @@ body_en: >-
   Two notes: Haus am Kleistpark now appears twice in the CV, in the venue list and again with *Echo*. I would drop it from the list. I also left *Albtraum* in German. For an English audience, "Nightmare" is an option, or you keep the German title and add the translation once in brackets.
 
 
-  Further information: ***[Wikipedia](https://de.wikipedia.org/wiki/Sven_Vollbrecht), [Artfacts](https://artfacts.net/artist/sven-vollbrecht-de), [bbk berlin](https://www.bbk-berlin.de/mitglieder?name=Sven%20Vollbrecht#listitem-id-55001)***
+  **Membership**
+
+
+  [bbk berlin](https://www.bbk-berlin.de/mitglieder?name=Sven%20Vollbrecht#listitem-id-55001)
+
+  Professional Association Membership
+
+
+  **External Profiles**
+
+
+  [ArtFacts](https://artfacts.net/artist/sven-vollbrecht-de)
+
+  Exhibition Database
+
+
+  [Wikipedia](https://de.wikipedia.org/wiki/Sven_Vollbrecht)
+
+  Biographical Entry
 portfolio_de: /uploads/portfolio_sven_vollbrecht.pdf
 portfolio_en: /uploads/portfolio_sven_vollbrecht.pdf
 slug: about
