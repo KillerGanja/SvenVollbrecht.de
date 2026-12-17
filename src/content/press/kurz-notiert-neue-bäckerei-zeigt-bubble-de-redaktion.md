@@ -1,5 +1,5 @@
 ---
-title: "KURZ NOTIERT: Neue Bäckerei zeigt Bubble (DE) -"
+title: "KURZ NOTIERT: Neue Bäckerei zeigt Bubble (DE)"
 slug: wiesbadenkurier
 medium: Wiesbadener Kurier
 date: 2026-12-03
