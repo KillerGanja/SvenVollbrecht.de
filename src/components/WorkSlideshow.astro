@@ -1,7 +1,7 @@
 ---
 // Slideshow fuer Werke: ein Bild (oder Video) gross, Wechsel mit Klick links/rechts, sichtbaren Pfeilen,
 // Pfeiltasten und Wischen. Die Pfeile stehen NEBEN dem Medium und ueberlagern es nie.
-// Videos: erst Standbild mit grossem Play-Knopf, kein Autostart, Wiedergabe im Loop, Vollbild ueber den Player moeglich.
+// Videos: erst Standbild mit grossem Play-Knopf, stummer Autostart bei Sichtbarkeit, Wiedergabe im Loop, Vollbild ueber den Player moeglich.
 // Videos werden wie Bilder auf die verfuegbare Flaeche skaliert (auch kleine Originale).
 // Eigene Videosteuerung. Beim Wechsel stoppt das Video.
 // Ohne Galerie-Bilder wird ersatzweise das Cover gezeigt.
@@ -101,6 +101,7 @@ const isVideo = (path: string) =>
                                     poster={posterSrc(src)}
                                     class="svs-el"
                                     loop
+                                    muted
                                     playsinline
                                     preload="none"
                                     controlslist="nodownload noremoteplayback"
@@ -348,6 +349,7 @@ html.video-expanded header,html.video-expanded footer{visibility:hidden}
             const v = item.querySelector("video");
             const btn = item.querySelector(".svs-play");
             if (!v) return;
+            v.dispatchEvent(new Event("sv-leave"));
             v.pause();
             try {
                 v.currentTime = 0;
@@ -593,7 +595,39 @@ label('full',fs?t('Vollbild verlassen','Exit fullscreen'):t('Vollbild','Fullscre
 label('seek',t('Videoposition','Seek'));label('volume',t('Lautstärke','Volume'))
 vol.value=silent?0:v.volume;range(vol)
 }
-function toggle(){if(v.paused)v.play().catch(e=>{if(e.name!=='AbortError'){v.controls=true;$('.bar').style.display=seek.style.display='none';$('#big').style.display='none'}});else v.pause()}
+// Autostart nur im sichtbaren Werk. Eine bewusste Pause bleibt erhalten.
+ let visible = false;
+ let manualPause = false;
+ let resume = true;
+ function syncPlayback() {
+   const active = !item.classList.contains('svs-hidden') && visible && !document.hidden;
+   if (!active) {
+     if (!v.paused) {
+       resume = !manualPause;
+       v.pause();
+     }
+     return;
+   }
+   if (!resume || manualPause || !v.paused || !v.hasAttribute('src')) return;
+   resume = false;
+   v.play().catch(() => ui()); // Bei Browser-Sperre bleibt die Play-Taste aktiv.
+ }
+ v.addEventListener('sv-leave', () => {
+   visible = false;
+   manualPause = false;
+   resume = true;
+   v.muted = true;
+ });
+ document.addEventListener('visibilitychange', syncPlayback);
+ window.addEventListener('pageshow', syncPlayback);
+ const observer = new IntersectionObserver(entries => {
+   const entry = entries[entries.length - 1];
+   visible = entry.isIntersecting && entry.intersectionRatio >= 0.1;
+   syncPlayback();
+ }, { threshold: [0, 0.1] });
+ v.muted = true;
+ observer.observe(v);
+function toggle(){manualPause=!v.paused;resume=false;if(v.paused)v.play().catch(e=>{if(e.name!=='AbortError'){v.controls=true;$('.bar').style.display=seek.style.display='none';$('#big').style.display='none'}});else v.pause()}
 $('#stage').onclick=$('#play').onclick=toggle
 seek.oninput=()=>{v.currentTime=+seek.value;update()}
 vol.oninput=()=>{v.muted=false;v.volume=+vol.value;if(v.volume)previous=v.volume;ui()}
