@@ -3,7 +3,7 @@ title: KLAU-CLAUS
 slug: klau-claus
 order: 4
 year: 2024
-materials_de: Wandobjekt, Stoffmaske,Tischrahmen, Nothammer
+materials_de: Wandobjekt, Stoffmaske, Tischrahmen, Nothammer
 materials_en: Wall-based object, mask, table frame, emergency hammer
 dimensions_de: 115 x 43 x 17 cm
 dimensions_en: 45.3 x 16.9 x 6.7 in.
