@@ -91,16 +91,7 @@ const title = t("nav_press", lang);
                                         )}
                                     </span>
 
-                                    {item.displayMedium && (
-                                        <span class="text-gray-500">
-                                            {" "}
-                                            – {item.displayMedium}
-                                        </span>
-                                    )}
-
-                                    <span class="text-gray-500 ml-1">
-                                        , {item.formattedDate}
-                                    </span>
+                                    <span class="text-gray-500">{item.displayMedium ? `– ${item.displayMedium}, ` : ""}{item.formattedDate}</span>
                                 </div>
                                 {item.htmlContent && (
                                     <div
