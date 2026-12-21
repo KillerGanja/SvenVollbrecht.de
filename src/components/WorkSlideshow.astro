@@ -185,6 +185,11 @@ const isVideo = (path: string) =>
             column-gap: 0.5rem;
         }
     }
+    .svs-stage:has(.svs-image:not(.svs-hidden)) {
+        width: fit-content;
+        max-width: 100%;
+        margin-inline: auto;
+    }
     .svs-media {
         display: flex;
         align-items: center;
