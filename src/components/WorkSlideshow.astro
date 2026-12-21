@@ -3,7 +3,7 @@
 // Pfeiltasten und Wischen. Die Pfeile stehen NEBEN dem Medium und ueberlagern es nie.
 // Videos: erst Standbild mit grossem Play-Knopf, kein Autostart, Wiedergabe im Loop, Vollbild ueber den Player moeglich.
 // Videos werden wie Bilder auf die verfuegbare Flaeche skaliert (auch kleine Originale).
-// Erst nach dem Start erscheint die Bedienleiste des Players. Beim Wechsel stoppt das Video.
+// Eigene Videosteuerung. Beim Wechsel stoppt das Video.
 // Ohne Galerie-Bilder wird ersatzweise das Cover gezeigt.
 // Serienteile: prevHref/nextHref. Am Ende (rechts) geht es zum ersten Bild des naechsten Teils,
 // am Anfang (links) zum letzten Bild des vorherigen Teils. Ohne diese Links bleibt es beim Rundlauf im Werk.
@@ -102,9 +102,7 @@ const isVideo = (path: string) =>
                                     class="svs-el"
                                     loop
                                     playsinline
-                                    preload={
-                                        posterSrc(src) ? "none" : "metadata"
-                                    }
+                                    preload="metadata"
                                     controlslist="nodownload noremoteplayback"
                                     disablepictureinpicture
                                 />
@@ -275,6 +273,15 @@ const isVideo = (path: string) =>
         letter-spacing: 0.05em;
         color: #6b7280;
     }
+html.video-expanded{overflow:hidden}
+html.video-expanded header,html.video-expanded footer{visibility:hidden}
+.svs-video sv-player.expanded{position:fixed;inset:0;z-index:2147483647;width:100%!important;height:100%!important;background:#000}
+.svs-video sv-player.expanded video.svs-el{height:100%;max-height:100%}
+.svs-video sv-player{width:min(100%,max(300px,calc((80dvh - 76px)*var(--r,.5625))))}
+.svs-video sv-player video.svs-el{width:100%;height:auto;max-height:calc(80dvh - 76px);margin:auto;object-fit:contain}
+.svs-video sv-player:fullscreen video.svs-el{height:100%;max-height:100%}
+.svs-video sv-player:has(:fullscreen) video.svs-el{height:100%;max-height:100%}
+.svs-video sv-player ~ .svs-play{display:none!important}
 </style>
 
 <script>
@@ -288,7 +295,7 @@ const isVideo = (path: string) =>
         const media = root.querySelector(".svs-media");
         let index = 0;
 
-        // Bedienleiste erst nach dem Start des Videos; Lautstaerke moderat
+        // Native Bedienleiste als Fallback; Lautstaerke moderat
         items.forEach((item) => {
             const v = item.querySelector("video");
             const btn = item.querySelector(".svs-play");
@@ -439,4 +446,78 @@ const isVideo = (path: string) =>
 
         preloadNeighbours();
     }
+
+for(const item of document.querySelectorAll('.svs-video')){
+ const v=item.querySelector('video')
+ if(!v || item.querySelector('sv-player'))continue
+ const host=document.createElement('sv-player')
+ const root=host.attachShadow({mode:'open'})
+ root.innerHTML="<style>*{box-sizing:border-box}button,.bar{display:flex;align-items:center}button{color:inherit;background:none;border:none;padding:0;cursor:pointer;font:inherit;justify-content:center;min-height:44px;min-width:44px}\n#player{display:flex;flex-direction:column;justify-content:center;position:relative}\n#stage{height:min(62svh,690px,61vw);position:relative;background:#f4f4f3;cursor:pointer}\nvideo{width:100%;height:100%;object-fit:contain;display:block}\n#big{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);border-radius:100%;background:var(--color-gray-600,#4a5565);color:white;width:74px;height:74px;backdrop-filter:blur(8px);transition:.2s}\n#stage:hover #big{background:var(--color-gray-900,#101828);scale:1.04;transform-origin:0 0}\n#big svg{width:32px;height:32px}svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}\n.playing #big{display:none}\ninput{appearance:none;display:block;cursor:pointer;margin:0;height:32px;background:linear-gradient(to right,currentColor var(--v,0%),#9996 var(--v,0%)) center/100% 3px no-repeat;color:inherit;width:100%}\ninput::-webkit-slider-thumb{appearance:none;width:12px;height:12px;border-radius:50%;background:currentColor}\ninput::-moz-range-thumb{width:12px;height:12px;border:none;border-radius:50%;background:currentColor}\n#volume{width:80px}#volume::-webkit-slider-thumb{width:10px;height:10px}\n.bar{margin:-5px -10px 0;font:14px Arial;font-variant-numeric:tabular-nums}\n#time{margin:0 auto 0 4px}#loop{margin-left:12px;opacity:.5}#loop[aria-pressed=true]{opacity:1}#loop[aria-pressed=true]::after{content:'';position:absolute;margin-top:30px;width:4px;height:4px;background:currentColor;border-radius:50%}\n.bar button:hover{background:#9992;border-radius:50%}\n#player:not(.full) .bar button:hover{color:var(--color-gray-900,#101828)}#player.full{position:fixed;inset:0;z-index:10;background:#000;color:white;width:100%;height:100%;padding:0 3vw env(safe-area-inset-bottom)}\n.full #stage{height:auto;flex:1;min-height:0;background:#000}.full video{position:absolute}\n\n:host{display:block;width:100%;font:16px Arial,sans-serif;color:var(--color-gray-600,#4a5565)}\n#stage{height:auto;background:transparent;display:grid;place-items:center}\n::slotted(video){width:100%;height:auto;max-height:68svh;object-fit:contain;display:block}\n.full ::slotted(video){position:absolute;inset:0;height:100%;max-height:100%}\n.bar{margin:-5px 0 0}\n#seek{height:36px}\n@media(max-width:600px){#volume{display:none}#loop{margin:0}#big{width:58px;height:58px}}\n@media(max-width:350px){.bar button{min-width:36px}.bar{font-size:12px}}\n:host{max-width:100%;container-type:inline-size}:host(:fullscreen){width:100%!important;height:100%!important;background:black}@container(max-width:345px){#volume{width:45px}#loop{margin:0}.bar{font-size:12px}}@container(max-width:278px){#volume{display:none}.bar button{min-width:34px}}#big{margin:0}#player{background:white}\n\n#player{--ink:#4a5565;--ink:#697586;--rail:#d3d8df}\n#player.full{--ink:#e5e7eb;--rail:#59616e}\n#player,#player .bar,#player .bar button,#player .bar button:hover,#player output,#player input,#player .bar svg{color:var(--ink)!important;-webkit-text-fill-color:var(--ink)!important}\n#player .bar svg{stroke:var(--ink)!important;stroke-width:1.55}\n#player .bar svg [fill=\"currentColor\"]{fill:var(--ink)!important}\n#player #big,#player #stage:hover #big{background:#697586!important;color:white}\n#player input{-webkit-appearance:none;accent-color:var(--ink);background:linear-gradient(to right,var(--ink) var(--v,0%),var(--rail) var(--v,0%)) center/100% 3px no-repeat!important}\n#player input::-webkit-slider-thumb{-webkit-appearance:none;background:var(--ink)!important;border:0}\n#player input::-moz-range-thumb{background:var(--ink)!important}\n#player .bar button:hover{background:#94a3b82a}\n#player #time{font-family:system-ui,sans-serif;font-weight:500}\n</style><div id=\"player\"><div id=\"stage\"><slot></slot><button id=\"big\"></button></div>\n<input type=\"range\" id=\"seek\" max=\"0\" min=\"0\" value=\"0\" step=\"any\"><div class=\"bar\"><button id=\"play\"></button><output id=\"time\"></output><button id=\"mute\"></button><input id=\"volume\" type=\"range\" value=\".3\" step=\".01\" min=\"0\" max=\"1\"><button id=\"loop\"></button><button id=\"full\"></button></div></div>\n"
+ const $=s=>root.querySelector(s),p=$('#player'),seek=$('#seek'),vol=$('#volume'),en=document.documentElement.lang==='en'
+ let previous=.3
+ item.insertBefore(host,v);host.append(v)
+ v.preload='metadata'
+ const native=item.querySelector('.svs-play')
+ if(native)native.style.display='none'
+ const svg=d=>'<svg aria-hidden="true" viewBox="0 0 24 24">'+d+'</svg>',path=d=>svg('<path d="'+d+'"/>'),tri=svg('<path fill="currentColor" d="M6 4L20 12 6 20Z"/>'),pause=svg('<path stroke-width="4" d="M8 5V19M16 5V19"/>')
+const fmt=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0'),t=(a,b)=>en?b:a
+function label(id,str,icon){let el=$('#'+id);el.title=str;el.setAttribute('aria-label',str);if(icon)el.innerHTML=icon}
+function range(el){el.style.setProperty('--v',100*el.value/(+el.max||1)+'%')}
+function update(){
+let duration=v.duration||0
+seek.max=duration;seek.value=v.currentTime;range(seek)
+$('#time').textContent=fmt(v.currentTime)+' / '+fmt(duration)
+seek.setAttribute('aria-valuetext',$('#time').textContent)
+}
+function ui(){
+p.classList.toggle('playing',!v.paused)
+let silent=v.muted||v.volume===0,fs=p.classList.contains('full')
+label('play',v.paused?t('Abspielen','Play'):t('Pause','Pause'),v.paused?tri:pause)
+label('big',t('Video starten','Start video'),tri)
+label('mute',silent?t('Ton einschalten','Unmute'):t('Stummschalten','Mute'),path('M3 9H7L12 5V19L7 15H3Z '+(silent?'M16 9L22 15M22 9L16 15':'M16 8Q20 12 16 16M19 5Q26 12 19 19')))
+label('loop',t('Endlosschleife','Loop'),path('M17 3L20 6 17 9M20 6H7Q3 6 3 11M7 21L4 18 7 15M4 18H17Q21 18 21 13'))
+$('#loop').setAttribute('aria-pressed',v.loop)
+label('full',fs?t('Vollbild verlassen','Exit fullscreen'):t('Vollbild','Fullscreen'),path(fs?'M3 8H8V3M16 3V8H21M3 16H8V21M16 21V16H21':'M3 9V3H9M15 3H21V9M3 15V21H9M15 21H21V15'))
+label('seek',t('Videoposition','Seek'));label('volume',t('Lautstärke','Volume'))
+vol.value=silent?0:v.volume;range(vol)
+}
+function toggle(){if(v.paused)v.play().catch(e=>{if(e.name!=='AbortError'){v.controls=true;$('.bar').style.display=seek.style.display='none';$('#big').style.display='none'}});else v.pause()}
+$('#stage').onclick=$('#play').onclick=toggle
+seek.oninput=()=>{v.currentTime=+seek.value;update()}
+vol.oninput=()=>{v.muted=false;v.volume=+vol.value;if(v.volume)previous=v.volume;ui()}
+$('#mute').onclick=()=>{if(!v.volume){v.volume=previous;v.muted=false}else v.muted=!v.muted;ui()}
+$('#loop').onclick=()=>{v.loop=!v.loop;ui()}
+function expand(active){
+ host.classList.toggle('expanded',active)
+ p.classList.toggle('full',active)
+ document.documentElement.classList.toggle('video-expanded',active)
+ ui()
+}
+$('#full').onclick=async()=>{
+ if(p.classList.contains('full')){
+  expand(false)
+  if(document.fullscreenElement===host)await document.exitFullscreen().catch(()=>{})
+  return
+ }
+ if(host.requestFullscreen){expand(true);try{await host.requestFullscreen()}catch{}}
+ else if(v.webkitEnterFullscreen){try{v.webkitEnterFullscreen()}catch{expand(true)}}
+ else expand(true)
+}
+
+ function sync(){if(host.classList.contains('expanded'))expand(document.fullscreenElement===host)}
+ document.addEventListener('fullscreenchange',sync)
+ host.addEventListener('touchstart',e=>e.stopPropagation(),{passive:true})
+ document.addEventListener('keydown',e=>{if(!host.classList.contains('expanded')&&e.target!==host)return;
+   e.stopPropagation()
+   if(e.altKey||e.ctrlKey||e.metaKey)return
+   if(e.key==='Escape'&&p.classList.contains('full'))$('#full').click()
+   if(e.key===' '&&e.composedPath()[0].tagName!=='BUTTON'){e.preventDefault();toggle()}
+   if(e.composedPath()[0].tagName!=='INPUT'&&['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();v.currentTime+=e.key==='ArrowLeft'?-3:3}
+   if(e.key==='m')$('#mute').click();if(e.key==='f')$('#full').click()
+ },true)
+ v.onplay=v.onpause=v.onvolumechange=v.onended=ui
+ v.ontimeupdate=v.onloadedmetadata=v.ondurationchange=update
+ v.volume=.3;ui();update()
+}
+
 </script>
