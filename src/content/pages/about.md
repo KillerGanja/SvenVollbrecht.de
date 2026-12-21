@@ -103,9 +103,6 @@ body_en: >-
   The works "Trust" and "#1" from the series *Albtraum* are in the private collection of Wilhelm Siebert, Berlin.
 
 
-  Two notes: Haus am Kleistpark now appears twice in the CV, in the venue list and again with *Echo*. I would drop it from the list. I also left *Albtraum* in German. For an English audience, "Nightmare" is an option, or you keep the German title and add the translation once in brackets.
-
-
   **Membership**
 
 
