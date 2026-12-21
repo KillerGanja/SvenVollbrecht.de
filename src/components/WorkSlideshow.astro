@@ -185,7 +185,8 @@ const isVideo = (path: string) =>
             column-gap: 0.5rem;
         }
     }
-    .svs-stage:has(.svs-image:not(.svs-hidden)) {
+    .svs-stage:has(.svs-image:not(.svs-hidden)),
+    .svs-stage:has(.svs-video:not(.svs-hidden) sv-player) {
         width: fit-content;
         max-width: 100%;
         margin-inline: auto;
@@ -282,7 +283,7 @@ html.video-expanded{overflow:hidden}
 html.video-expanded header,html.video-expanded footer{visibility:hidden}
 .svs-video sv-player.expanded{position:fixed;inset:0;z-index:2147483647;width:100%!important;height:100%!important;background:#000}
 .svs-video sv-player.expanded video.svs-el{height:100%;max-height:100%}
-.svs-video sv-player{width:min(100%,max(300px,calc((80dvh - 76px)*var(--r,.5625))))}
+.svs-video sv-player{width:max(300px,calc((80dvh - 76px)*var(--r,.5625)));max-width:100%;min-width:0}
 .svs-video sv-player video.svs-el{width:100%;height:auto;max-height:calc(80dvh - 76px);margin:auto;object-fit:contain}
 .svs-video sv-player:fullscreen video.svs-el{height:100%;max-height:100%}
 .svs-video sv-player:has(:fullscreen) video.svs-el{height:100%;max-height:100%}
