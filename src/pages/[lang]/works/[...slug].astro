@@ -102,8 +102,11 @@ const nextPart = myIndex >= 0 && n > 1 ? siblings[(myIndex + 1) % n] : null;
           "@context": "https://schema.org",
           "@type": "VisualArtwork",
           "name": seoTitle,
-          "image": frontmatter.cover_image ? `https://svenvollbrecht.de${frontmatter.cover_image}` : undefined,
-          "description": description,
+          "image": new URL(metaImage, Astro.site).href,
+          "@id": new URL(worksUrl(slug) + "#artwork", Astro.site).href,
+          "url": new URL(worksUrl(slug), Astro.site).href,
+          "mainEntityOfPage": new URL(worksUrl(slug), Astro.site).href,
+          "description": excerpt(description, 600) || metaDescription,
           "artist": {
             "@type": "Person",
             "name": "Sven Vollbrecht",
@@ -112,10 +115,9 @@ const nextPart = myIndex >= 0 && n > 1 ? siblings[(myIndex + 1) % n] : null;
           "isPartOf": parent
             ? { "@type": "CreativeWorkSeries", "name": parent.title, "url": `https://svenvollbrecht.de${worksUrl(parent.slug)}` }
             : undefined,
-          "dateCreated": year,
+          "dateCreated": year ? String(year) : undefined,
           "artMedium": materials,
-          "artform": "Installation",
-          "width": dimensions
+          "size": dimensions || undefined
         })} />
     </Fragment>
     <div class="mx-auto max-w-screen-xl">
@@ -157,7 +159,7 @@ const nextPart = myIndex >= 0 && n > 1 ? siblings[(myIndex + 1) % n] : null;
                                         <ResponsiveImage
                                             src={part.cover_image}
                                             alt={`${frontmatter.title} – ${partLabel(frontmatter, part, i, lang)}`}
-                                            class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                                            class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.025]"
                                             sizes="(min-width: 1280px) 25vw, (min-width: 768px) 33vw, 50vw"
                                             loading={i < 4 ? "eager" : "lazy"}
                                         />
@@ -171,13 +173,13 @@ const nextPart = myIndex >= 0 && n > 1 ? siblings[(myIndex + 1) % n] : null;
         }
 
         <!-- Centered Metadata Stack -->
-        <div class="mt-12 mb-12 text-center">
-            <h1 class="text-3xl font-bold tracking-tight text-gray-900 mb-4">
+        <div class="mt-8 mb-9 text-center">
+            <h1 class="text-2xl sm:text-3xl font-semibold tracking-tight text-gray-900 mb-3">
                 {title}
             </h1>
             <div
-                class="space-y-1 text-gray-500 font-light"
-                style="font-size: var(--metadata-font-size, 0.875rem);"
+                class="space-y-1 text-gray-600 leading-relaxed"
+                style="font-size: min(1rem, var(--metadata-font-size, 1rem));"
             >
                 {year && <p>{year}</p>}
                 {materials && <p>{materials}</p>}
