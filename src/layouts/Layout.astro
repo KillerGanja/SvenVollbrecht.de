@@ -83,22 +83,56 @@ const hreflang = [
       }
     `}
     ></style>
+  <style is:global>
+      :root {scroll-padding-top:5rem}
+      .skip-main {position:fixed;top:.5rem;left:1rem;z-index:80;transform:translateY(-180%);background:white;padding:.65rem}
+      .skip-main:focus {transform:none}
+      :where(a,button,input,[tabindex]):focus-visible {outline:2px solid #546478;outline-offset:4px}
+      header nav [aria-current] {color:var(--color-gray-900);text-decoration:underline;text-underline-offset:.42em;text-decoration-thickness:1px}
+      #mobile-menu {max-height:calc(100dvh - 4rem);overflow:auto}
+      #mobile-menu nav {gap:0}
+      #mobile-menu nav a {padding-block:.8rem}
+      main .prose {line-height:max(1.55,var(--prose-line-height))!important;font-size:clamp(1rem,1rem + .25vw,var(--prose-font-size))!important;overflow-wrap:anywhere}
+      main h1 {text-wrap:balance}
+      main .prose a {text-underline-offset:.2em}
+      main[data-home] {display:grid;align-content:center;padding-block:clamp(1rem,3vh,2.5rem)}
+      main[data-home]>div {margin-top:0}
+      main[data-home] img {max-height:min(70svh, max(36svh, 100svh - 19rem));margin-bottom:1.5rem}
+      main[data-home] h1 {font-weight:500;line-height:1.35;margin-bottom:.3rem}
+      .work-tile {position:relative}
+      .work-caption {display:flex;justify-content:space-between;align-items:end;gap:.75rem;color:#374151;font-size:.875rem;line-height:1.4;padding:.6rem 0;overflow-wrap:anywhere}
+      .work-caption time {font-variant-numeric:tabular-nums}
+      @media(hover:hover) and (pointer:fine) {
+        .work-caption {position:absolute;inset:auto 0 0;padding:2.5rem 1rem .85rem;color:white;background:linear-gradient(transparent,rgba(0,0,0,.78));opacity:0;transition:opacity .2s}
+        .work-tile:is(:hover,:focus-visible) .work-caption {opacity:1}
+      }
+      @media(max-width:639px) {
+        main#main {padding-block:1.5rem}
+        main h1.mb-12 {margin-bottom:1.5rem}
+        .work-caption {font-size:.8rem;flex-wrap:wrap;gap:.25rem}
+      }
+      @media(prefers-reduced-motion:reduce) {
+        *,*::before,*::after {animation:none!important;transition:none!important;scroll-behavior:auto!important}
+        .group:hover img {scale:1!important;transform:none!important}
+      }
+    </style>
   </head>
   <body class="flex min-h-screen flex-col bg-white text-gray-900 antialiased">
     <ScreenSizeIndicator />
+    <a class="skip-main" href="#main">{locale === "en" ? "Skip to content" : "Zum Inhalt"}</a>
     <Header lang={locale} />
 
-    <main
+    <main id="main" tabindex="-1" data-home={baseSlug === "/" ? "" : undefined}
       class="mx-auto w-full max-w-screen-2xl flex-grow px-4 py-10 sm:px-8 lg:px-16"
     >
       <slot />
     </main>
 
     <footer
-      class="sticky bottom-0 z-40 border-t border-gray-100 bg-white/90 py-6 text-sm text-gray-500 backdrop-blur-md"
+      class="border-t border-gray-100 bg-white py-3 text-sm text-gray-600"
     >
       <div
-        class="mx-auto grid max-w-screen-2xl grid-cols-1 gap-4 px-4 sm:grid-cols-3 sm:px-8 lg:px-16"
+        class="mx-auto grid max-w-screen-2xl grid-cols-1 gap-1 sm:gap-4 px-4 sm:grid-cols-3 sm:px-8 lg:px-16"
       >
         <!-- Linker Bereich (leer für Zentrierung der Mitte) -->
         <div class="hidden sm:block"></div>
