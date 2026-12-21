@@ -6,7 +6,7 @@ venue_de: Notagallery
 venue_en: ""
 city_de: Berlin, Deutschland
 city_en: Berlin, Germany
-period_de: Gruppennausstellung
+period_de: Gruppenausstellung
 period_en: Group Exhibition
 description_de: ""
 description_en: ""
