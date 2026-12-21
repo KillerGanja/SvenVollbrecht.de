@@ -3,8 +3,8 @@ title: ARTVERSE .UNDERGROUND
 slug: artverseunderground
 order: 9999
 year: 2025
-venue_de: "Urban Contemporary "
-venue_en: "Urban Contemporary "
+venue_de: Urban Contemporary
+venue_en: Urban Contemporary
 city_de: Berlin
 city_en: Berlin
 period_de: Deutschland
