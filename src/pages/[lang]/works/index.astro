@@ -81,14 +81,14 @@ const title = t("nav_works", lang);
         ) : (
             <div class="grid grid-cols-2 gap-4 md:gap-8 md:grid-cols-3 xl:grid-cols-4">
                 {works.map((work, i) => (
-                    <a href={work.url} class="group block">
+                    <a href={work.url} class="group block work-tile">
                         <div class="aspect-[4/5] overflow-hidden bg-gray-100">
                             {work.cover_image ? (
                                 <ResponsiveImage
                                     src={work.cover_image}
-                                    alt={work.title}
-                                    class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                                    sizes="(min-width: 1280px) 25vw, (min-width: 768px) 33vw, 50vw"
+                                    alt=""
+                                    class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.025]"
+                                    sizes="(min-width: 1280px) min(350px, 22vw), (min-width: 768px) 30vw, 46vw"
                                     loading={i < 4 ? "eager" : "lazy"}
                                     fetchpriority={i < 2 ? "high" : undefined}
                                 />
@@ -98,9 +98,28 @@ const title = t("nav_works", lang);
                                 </div>
                             )}
                         </div>
+                        <span class="work-caption"><span>{work.title}</span>{work.year && <time>{work.year}</time>}</span>
                     </a>
                 ))}
             </div>
         )
     }
 </Layout>
+
+<script>
+    // Keep the index position even when returning via the navigation.
+    const key = "works-position:" + document.documentElement.lang;
+    const remember = () => {
+        try { sessionStorage.setItem(key, String(scrollY)); } catch {}
+    };
+    document.querySelectorAll(".work-tile").forEach(a => a.addEventListener("click", remember));
+    window.addEventListener("pageshow", (event) => {
+        if (event.persisted || location.hash) return;
+        try {
+            const origin = document.referrer && new URL(document.referrer);
+            const returning = origin && origin.origin === location.origin && /^\/(de|en)\/works\/[^/]+/.test(origin.pathname);
+            const saved = Number(sessionStorage.getItem(key));
+            if (returning && saved > 0) requestAnimationFrame(() => scrollTo(0, saved));
+        } catch {}
+    });
+</script>

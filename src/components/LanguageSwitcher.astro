@@ -10,8 +10,8 @@ const targetUrl = getRelativeLocaleUrl(otherLang, currentPath || "/");
 
 <div class="flex items-center gap-4 text-sm font-medium">
     <a
-        href={targetUrl}
-        class="text-gray-400 hover:text-gray-900 transition-colors"
+        href={targetUrl} hreflang={otherLang} lang={otherLang} aria-label={otherLang === "de" ? "Deutsch" : "English"}
+        class="inline-flex min-h-11 items-center text-gray-600 hover:text-gray-900 transition-colors"
     >
         {lang === "en" ? "DE" : "EN"}
     </a>

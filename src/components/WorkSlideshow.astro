@@ -97,12 +97,12 @@ const isVideo = (path: string) =>
                                 data-index={index}
                             >
                                 <video
-                                    src={videoSrc(src)}
+                                    data-src={videoSrc(src)}
                                     poster={posterSrc(src)}
                                     class="svs-el"
                                     loop
                                     playsinline
-                                    preload="metadata"
+                                    preload="none"
                                     controlslist="nodownload noremoteplayback"
                                     disablepictureinpicture
                                 />
@@ -159,7 +159,7 @@ const isVideo = (path: string) =>
                 )}
             </div>
             {images.length > 1 && (
-                <p class="svs-count" aria-live="polite">
+                <p class="svs-count" aria-live="polite" aria-atomic="true">
                     1 / {images.length}
                 </p>
             )}
@@ -273,10 +273,11 @@ const isVideo = (path: string) =>
         background: rgb(0 0 0 / 0.06);
     }
     .svs-count {
-        margin: 0.75rem 0 0;
+        margin: 0.4rem 0 0;
         text-align: center;
-        font-size: 0.875rem;
-        letter-spacing: 0.05em;
+        font-size: 0.8125rem;
+        font-variant-numeric: tabular-nums;
+        letter-spacing: 0.035em;
         color: #6b7280;
     }
 html.video-expanded{overflow:hidden}
@@ -288,6 +289,20 @@ html.video-expanded header,html.video-expanded footer{visibility:hidden}
 .svs-video sv-player:fullscreen video.svs-el{height:100%;max-height:100%}
 .svs-video sv-player:has(:fullscreen) video.svs-el{height:100%;max-height:100%}
 .svs-video sv-player ~ .svs-play{display:none!important}
+    .svs-image img.svs-el {cursor:zoom-in}
+    .svs-item:not(.svs-hidden) {animation:svs-show .18s ease-out}
+    @keyframes svs-show {from{opacity:.45}to{opacity:1}}
+    .svs-zoom[open] {position:fixed;inset:0;display:grid;place-items:center;margin:0;padding:0;width:100%;height:100%;max-width:none;max-height:none;background:#101010;color:white;border:0}
+    .svs-zoom::backdrop {background:#101010}
+    html:has(.svs-zoom[open]) {overflow:hidden}
+    .svs-zoom img {display:block;width:100%;height:100dvh;object-fit:contain;cursor:zoom-out;animation:svs-show .18s ease-out}
+    .svs-zoom button {position:absolute;width:44px;height:44px;display:grid;place-items:center;cursor:pointer;background:#1119;color:white;border:0;border-radius:50%;font:300 28px/1 system-ui;transition:opacity .2s}
+    .svs-zoom button:focus-visible {outline:2px solid white;outline-offset:3px}
+    .svs-zoom .close {top:max(14px,env(safe-area-inset-top));right:14px}
+    .svs-zoom .prev {left:12px;top:calc(50% - 22px)}
+    .svs-zoom .next {right:12px;top:calc(50% - 22px)}
+    .svs-zoom.quiet button:not(:focus-visible) {opacity:0}
+    @media(prefers-reduced-motion:reduce){.svs-item:not(.svs-hidden),.svs-zoom img{animation:none}}
 </style>
 
 <script>
@@ -343,6 +358,14 @@ html.video-expanded header,html.video-expanded footer{visibility:hidden}
             if (btn) btn.hidden = false;
         }
 
+        // Only the visible player requests metadata. Video data loads on play.
+        function activateVideo() {
+            const video = items[index]?.querySelector("video");
+            if (!video || video.hasAttribute("src")) return;
+            video.preload = "metadata";
+            video.src = video.dataset.src;
+        }
+
         // Naechstes/vorheriges Bild schon laden, damit das Blaettern ohne Wartezeit klappt
         function preloadNeighbours() {
             if (count < 2) return;
@@ -370,6 +393,7 @@ html.video-expanded header,html.video-expanded footer{visibility:hidden}
             items[index].classList.add("svs-hidden");
             index = next;
             items[index].classList.remove("svs-hidden");
+            activateVideo();
             if (counter) counter.textContent = index + 1 + " / " + count;
             preloadNeighbours();
         }
@@ -379,28 +403,109 @@ html.video-expanded header,html.video-expanded footer{visibility:hidden}
         if (prev) prev.addEventListener("click", () => show(index - 1));
         if (next) next.addEventListener("click", () => show(index + 1));
 
-        // Klick links/rechts auf ein Bild (wie bisher). Auf Videos gibt es bewusst keine Klickflaechen.
-        if (media && (count > 1 || prevHref || nextHref)) {
-            const half = (e) => {
-                const r = e.target.getBoundingClientRect();
-                return e.clientX - r.left < r.width / 2 ? "left" : "right";
-            };
-            media.addEventListener("mousemove", (e) => {
-                const t = e.target;
-                if (t && t.tagName === "IMG") {
-                    t.style.cursor =
-                        half(e) === "left"
-                            ? 'url("/assets/cursors/arrow-left.png"), w-resize'
-                            : 'url("/assets/cursors/arrow-right.png"), e-resize';
-                }
-            });
-            media.addEventListener("click", (e) => {
-                const t = e.target;
-                if (t && t.tagName === "IMG") {
-                    show(half(e) === "left" ? index - 1 : index + 1);
-                }
-            });
+        const english = document.documentElement.lang === "en";
+        const zoom = document.createElement("dialog");
+        zoom.className = "svs-zoom";
+        zoom.setAttribute("aria-label", english ? "Full screen" : "Vollbild");
+        document.body.append(zoom);
+        const zoomPicture = document.createElement("picture");
+        zoom.append(zoomPicture);
+        function closeZoom() {
+            if (document.fullscreenElement === zoom) document.exitFullscreen().catch(() => {});
+            zoom.close();
         }
+        function renderZoom() {
+            const image = items[index].querySelector("img");
+            if (!image) { closeZoom(); return; }
+            const picture = image.closest("picture");
+            const copy = (picture || image).cloneNode(true);
+            const large = picture ? copy.querySelector("img") : copy;
+            large.loading = "eager";
+            large.removeAttribute("role");
+            large.removeAttribute("tabindex");
+            large.removeAttribute("aria-label");
+            large.removeAttribute("aria-haspopup");
+            large.removeAttribute("class");
+            large.sizes = "100vw";
+            copy.querySelectorAll("source").forEach(source => source.sizes = "100vw");
+            zoomPicture.replaceChildren(copy);
+        }
+        function step(direction) {
+            show(index + direction);
+            if (zoom.open) renderZoom();
+        }
+        function control(cls, icon, name, action) {
+            const button = document.createElement("button");
+            button.type = "button";
+            button.className = cls;
+            button.textContent = icon;
+            button.setAttribute("aria-label", name);
+            button.addEventListener("click", action);
+            zoom.append(button);
+        }
+        control("close", "×", english ? "Close" : "Schließen", closeZoom);
+        if (count > 1 || nextHref || prevHref) {
+            control("prev", "‹", english ? "Previous" : "Zurück", () => step(-1));
+            control("next", "›", english ? "Next" : "Weiter", () => step(1));
+        }
+        let timer;
+        function reveal() {
+            zoom.classList.remove("quiet");
+            clearTimeout(timer);
+            timer = setTimeout(() => zoom.classList.add("quiet"), 2400);
+        }
+        zoom.addEventListener("pointermove", reveal);
+        zoom.addEventListener("focusin", reveal);
+        zoom.addEventListener("close", () => {
+            clearTimeout(timer);
+            zoomPicture.replaceChildren();
+            const active = items[index].querySelector("img, .svs-nav");
+            (active || next || prev)?.focus({preventScroll:true});
+        });
+        zoom.addEventListener("keydown", event => {
+            event.stopPropagation();
+            reveal();
+            if (event.key === "ArrowRight") step(1);
+            if (event.key === "ArrowLeft") step(-1);
+        });
+        let startPoint, swiped = false;
+        zoomPicture.addEventListener("touchstart", event => {
+            startPoint = event.touches.length === 1 ? event.touches[0] : null;
+            swiped = false;
+        }, {passive:true});
+        zoomPicture.addEventListener("touchend", event => {
+            if (!startPoint || event.touches.length) return;
+            const dx = event.changedTouches[0].clientX - startPoint.clientX;
+            const dy = event.changedTouches[0].clientY - startPoint.clientY;
+            if (Math.abs(dx) > 50 && Math.abs(dx) > 1.5 * Math.abs(dy)) {
+                swiped = true;
+                step(dx < 0 ? 1 : -1);
+            }
+            startPoint = null;
+        }, {passive:true});
+        zoomPicture.addEventListener("click", () => {
+            if (!swiped) closeZoom();
+            swiped = false;
+        });
+        media?.querySelectorAll(".svs-image img").forEach((image) => {
+            image.setAttribute("tabindex", "0");
+            image.setAttribute("role", "button");
+            image.setAttribute("aria-haspopup", "dialog");
+            image.setAttribute("aria-label", image.alt + (english ? " — Full screen" : " — Vollbild"));
+            const openZoom = () => {
+                if (zoom.open) return;
+                renderZoom();
+                zoom.showModal();
+                reveal();
+            };
+            image.addEventListener("click", openZoom);
+            image.addEventListener("keydown", event => {
+                if (event.key === "Enter" || event.key === " ") {
+                    event.preventDefault();
+                    openZoom();
+                }
+            });
+        });
 
         // Pfeiltasten (nicht, solange der Fokus im Video-Player liegt: dort steuern sie die Zeitleiste)
         document.addEventListener("keydown", (e) => {
@@ -450,6 +555,7 @@ html.video-expanded header,html.video-expanded footer{visibility:hidden}
             }
         }
 
+        activateVideo();
         preloadNeighbours();
     }
 
@@ -462,7 +568,7 @@ for(const item of document.querySelectorAll('.svs-video')){
  const $=s=>root.querySelector(s),p=$('#player'),seek=$('#seek'),vol=$('#volume'),en=document.documentElement.lang==='en'
  let previous=.3
  item.insertBefore(host,v);host.append(v)
- v.preload='metadata'
+
  const native=item.querySelector('.svs-play')
  if(native)native.style.display='none'
  const svg=d=>'<svg aria-hidden="true" viewBox="0 0 24 24">'+d+'</svg>',path=d=>svg('<path d="'+d+'"/>'),tri=svg('<path fill="currentColor" d="M6 4L20 12 6 20Z"/>'),pause=svg('<path stroke-width="4" d="M8 5V19M16 5V19"/>')
@@ -471,8 +577,8 @@ function label(id,str,icon){let el=$('#'+id);el.title=str;el.setAttribute('aria-
 function range(el){el.style.setProperty('--v',100*el.value/(+el.max||1)+'%')}
 function update(){
 let duration=v.duration||0
-seek.max=duration;seek.value=v.currentTime;range(seek)
-$('#time').textContent=fmt(v.currentTime)+' / '+fmt(duration)
+seek.disabled=!duration;seek.max=duration;seek.value=v.currentTime;range(seek)
+$('#time').textContent=duration ? fmt(v.currentTime)+' / '+fmt(duration) : '–:––'
 seek.setAttribute('aria-valuetext',$('#time').textContent)
 }
 function ui(){
@@ -523,6 +629,7 @@ $('#full').onclick=async()=>{
  },true)
  v.onplay=v.onpause=v.onvolumechange=v.onended=ui
  v.ontimeupdate=v.onloadedmetadata=v.ondurationchange=update
+ $('#time').setAttribute('aria-live','off')
  v.volume=.3;ui();update()
 }
 

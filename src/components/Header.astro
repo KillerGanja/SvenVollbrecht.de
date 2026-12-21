@@ -30,18 +30,19 @@ const homeHref = getRelativeLocaleUrl(lang, "/");
         <!-- Logo -->
         <a
             href={homeHref}
-            class="text-xl font-bold tracking-tight text-gray-900"
+            class="text-xl font-semibold tracking-tight text-gray-900"
         >
             Sven Vollbrecht
         </a>
 
         <!-- Desktop Navigation -->
-        <div class="hidden md:flex items-center gap-12">
-            <nav class="flex items-center gap-8">
+        <div class="hidden md:flex items-center gap-6 lg:gap-12">
+            <nav class="flex items-center gap-4 lg:gap-8">
                 {
                     links.map((link) => (
                         <a
                             href={link.href}
+                        aria-current={Astro.url.pathname.replace(/\/$/, "") === link.href ? "page" : Astro.url.pathname.startsWith(link.href + "/") ? "location" : undefined}
                             class="text-sm font-medium text-gray-600 transition-colors hover:text-gray-900"
                         >
                             {link.label}
@@ -59,7 +60,8 @@ const homeHref = getRelativeLocaleUrl(lang, "/");
             <button
                 id="menu-toggle"
                 class="flex h-10 w-10 items-center justify-center rounded-md p-2 text-gray-600 hover:bg-gray-100"
-                aria-label="Toggle menu"
+                aria-label={lang === "en" ? "Menu" : "Menü"}
+                aria-controls="mobile-menu" aria-expanded="false"
             >
                 <svg
                     xmlns="http://www.w3.org/2000/svg"
@@ -88,6 +90,7 @@ const homeHref = getRelativeLocaleUrl(lang, "/");
                 links.map((link) => (
                     <a
                         href={link.href}
+                        aria-current={Astro.url.pathname.replace(/\/$/, "") === link.href ? "page" : Astro.url.pathname.startsWith(link.href + "/") ? "location" : undefined}
                         class="text-sm font-medium text-gray-600 transition-colors hover:text-gray-900"
                     >
                         {link.label}
@@ -104,7 +107,15 @@ const homeHref = getRelativeLocaleUrl(lang, "/");
 
     if (menuToggle && mobileMenu) {
         menuToggle.addEventListener("click", () => {
-            mobileMenu.classList.toggle("hidden");
+            const closed = mobileMenu.classList.toggle("hidden");
+            menuToggle.setAttribute("aria-expanded", String(!closed));
+        });
+        document.addEventListener("keydown", (event) => {
+            if (event.key === "Escape" && !mobileMenu.classList.contains("hidden")) {
+                mobileMenu.classList.add("hidden");
+                menuToggle.setAttribute("aria-expanded", "false");
+                menuToggle.focus();
+            }
         });
     }
 </script>
