@@ -2,7 +2,7 @@
 title: Departure
 slug: departure
 year: 2022
-venue_de: "RÄUME - Berlin Art Week "
+venue_de: RÄUME - Berlin Art Week
 venue_en: RÄUME - Berlin Art Week
 city_de: Berlin, Deutschland
 city_en: Berlin, Germany
