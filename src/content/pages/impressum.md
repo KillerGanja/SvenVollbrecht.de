@@ -15,7 +15,7 @@ body_de: >-
 
   E-Mail: studio@svenvollbrecht.de\
 
-  Mobil: 015679 690957
+  Mobil: [+49 179 7139508](tel:+491797139508)
 
 
   **Verantwortlich für den Inhalt nach § 55 Abs. 2 RStV:**
@@ -53,7 +53,7 @@ body_en: >-
 
   Email: studio@svenvollbrecht.de\
 
-  Mobile: 015679 690957
+  Mobile: [+49 179 7139508](tel:+491797139508)
 
 
   **Responsible for content according to § 55 Abs. 2 RStV:**
