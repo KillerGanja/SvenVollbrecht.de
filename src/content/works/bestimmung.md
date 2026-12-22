@@ -3,10 +3,10 @@ title: Bestimmung
 slug: bestimmung
 order: 0
 year: 2026
-materials_de: Buchstabengirlande, Wandobjekt, Readymade
-materials_en: Letter garland, Wall object, readymade
+materials_de: Readymade, Buchstabengirlande, Wandobjekt, Readymade
+materials_en: Readymade, Letter garland, Wall object, readymade
 dimensions_de: "160 x 250 cm "
-dimensions_en: "63.0 x 98.4 in."
+dimensions_en: 63.0 x 98.4 in.
 description_de: >-
   Eine Girlande kündigt an. Sie sagt: Hier ist etwas beschlossen, und alle
   dürfen sich freuen.
