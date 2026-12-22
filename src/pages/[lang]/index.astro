@@ -62,11 +62,11 @@ const heroPoster = useVariant ? posterUrl(frontmatter.image) : undefined;
           ]
         })} />
     </Fragment>
-    <div class="mt-16 text-center">
+    <div class="monumental">
         {
             frontmatter.image &&
                 (isVideo ? (
-                    <div class="mx-auto mb-8 max-h-[70vh] w-full max-w-4xl">
+                    <div class="hero-video">
                         <video
                             src={heroVideoSrc}
                             poster={heroPoster}
@@ -81,8 +81,8 @@ const heroPoster = useVariant ? posterUrl(frontmatter.image) : undefined;
                     <ResponsiveImage
                         src={frontmatter.image}
                         alt="Sven Vollbrecht"
-                        class="mx-auto mb-8 max-h-[70vh] w-auto max-w-full object-contain"
-                        maxVh={70}
+                        class="object-contain"
+                        maxVh={90}
                         loading="eager"
                         fetchpriority="high"
                     />
@@ -90,8 +90,63 @@ const heroPoster = useVariant ? posterUrl(frontmatter.image) : undefined;
         }
         {
             htmlContent && (
-                <div class="prose prose-gray mx-auto" set:html={htmlContent} />
+                <div class="prose prose-gray" set:html={htmlContent} />
             )
         }
     </div>
 </Layout>
+
+<style is:global>
+    main#main[data-home] {padding-block:12px}
+    .monumental picture source {display:none}
+    .monumental {
+        display:grid;
+        grid-template-columns:minmax(0,40fr) minmax(0,60fr);
+        align-items:center;
+        gap:4vw;
+        text-align:left;
+    }
+    main[data-home] .monumental :is(img,.hero-video) {
+        grid-area:1/2;
+        justify-self:end;
+        max-width:100%;
+        width:auto;
+        height:auto;
+        max-height:max(360px,calc(100svh - 137px));
+        margin:0;
+        object-fit:contain;
+    }
+    .monumental .prose {
+        grid-area:1/1;
+        align-self:end;
+        min-width:0;
+        padding-bottom:clamp(50px,11vh,140px);
+    }
+    main[data-home] .monumental h1 {
+        font-size:clamp(29px,3.8vw,60px);
+        font-weight:450;
+        line-height:1.07;
+        letter-spacing:-.043em;
+        margin:0;
+        text-wrap:wrap;
+    }
+    .monumental p {
+        font-size:clamp(15px,1.22vw,19px);
+        line-height:1.45;
+        color:var(--color-gray-600);
+        margin:1.2rem 0 0;
+        text-wrap:pretty;
+        max-width:26ch;
+    }
+    @media(max-width:767px) {
+        .monumental {grid-template-columns:minmax(0,1fr);gap:20px}
+        main[data-home] .monumental :is(img,.hero-video) {
+            grid-area:1/1;
+            max-width:93%;
+            max-height:62svh;
+        }
+        .monumental .prose {grid-area:2/1;padding:0 0 14px}
+        main[data-home] .monumental h1 {font-size:clamp(23px,6.6vw,34px)}
+        .monumental p {margin-top:8px;font-size:14px}
+    }
+</style>
