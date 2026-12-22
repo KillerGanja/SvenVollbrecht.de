@@ -2,7 +2,7 @@
 import Layout from "../../../layouts/Layout.astro";
 import { pageDescription } from "../../../utils/seo";
 import { t } from "../../../utils/i18n";
-import ResponsiveImage from "../../../components/ResponsiveImage.astro";
+import ImageGallery from "../../../components/ImageGallery.astro";
 import orderData from "../../../content/ui/exhibitions-order.json";
 
 export function getStaticPaths() {
@@ -61,6 +61,15 @@ const exhibitions = entries
         return (Number(b.year) || 0) - (Number(a.year) || 0);
     });
 
+// Only group consecutive years so that the admin order stays intact.
+const groups: { year: string; shows: typeof exhibitions }[] = [];
+for (const show of exhibitions) {
+    const year = String(show.year ?? "");
+    const last = groups.at(-1);
+    if (last && last.year === year) last.shows.push(show);
+    else groups.push({ year, shows: [show] });
+}
+
 const title = t("nav_exhibitions", lang);
 ---
 
@@ -69,28 +78,62 @@ const title = t("nav_exhibitions", lang);
         {title}
     </h1>
 
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-12">
-        {
-            exhibitions.map((exh, i) => (
-                <a href={exh.url} class="group block">
-                    <div class="aspect-[4/5] overflow-hidden bg-gray-100 mb-4">
-                        <ResponsiveImage
-                            src={exh.cover_image}
-                            alt={exh.title}
-                            class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                            sizes="(min-width: 768px) 33vw, 100vw"
-                            loading={i < 3 ? "eager" : "lazy"}
-                        />
-                    </div>
-                    <h2 class="text-lg font-medium text-gray-900 group-hover:text-blue-600 leading-tight mb-1">
-                        {exh.title}
-                    </h2>
-                    <p class="text-sm text-gray-500 font-light">
-                        {exh.venue && `${exh.venue}, `}
-                        {exh.city} ({exh.year})
-                    </p>
-                </a>
-            ))
-        }
+    <div class="archive">
+        {groups.map(({year, shows}, index) => (
+            <section aria-labelledby={"year-" + index}>
+                <h2 id={"year-" + index}>{year}</h2>
+                <div>
+                    {shows.map((show) => {
+                        const images = [show.cover_image, ...(show.gallery_images || [])]
+                            .filter(Boolean);
+                        const period = show["period_" + lang] || show.period_de || "";
+                        return (
+                            <article>
+                                <h3>
+                                    <a href={show.url}>
+                                        <span>{show.title}</span>
+                                        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                            <path d="M3 12h17m-7-7 7 7-7 7" />
+                                        </svg>
+                                    </a>
+                                </h3>
+                                <p class="source">
+                                    {[show.venue, show.city, period].filter(Boolean).join(", ")}
+                                </p>
+                                <ImageGallery images={[...new Set(images)]} title={show.title}
+                                    lang={lang} thumbSm={108} thumbMd={148} hideCover={false} />
+                            </article>
+                        );
+                    })}
+                </div>
+            </section>
+        ))}
     </div>
 </Layout>
+
+<style>
+    .archive {max-width: 68rem}
+    section {display:grid; grid-template-columns:clamp(7rem,14vw,12rem) minmax(0,1fr); border-top:1px solid #d1d5db}
+    section + section {margin-top:2rem}
+    h2 {padding-top:1.55rem; font-size:1.125rem; font-weight:500; font-variant-numeric:tabular-nums}
+    article {padding:1.5rem 0; overflow-wrap:anywhere}
+    article + article {border-top:1px solid #e5e7eb}
+    h3 {font-size:1.125rem; line-height:1.5; font-weight:500; letter-spacing:-.012em}
+    a {display:flex; align-items:flex-start; justify-content:space-between; gap:1.5rem}
+    svg {flex:none; margin-top:.28rem; color:#697586; transition:transform .18s ease}
+    a:is(:hover,:focus-visible) span {text-decoration:underline; text-underline-offset:.22em; text-decoration-thickness:1px}
+    a:is(:hover,:focus-visible) svg {transform:translateX(2px); color:currentColor}
+    .source {margin-top:.35rem; font-size:.875rem; line-height:1.5; color:var(--color-gray-600)}
+    article :global(.svg-gallery) {margin:1rem 0 0}
+    article :global(.svg-strip) {justify-content:flex-start; gap:.625rem}
+    article :global(.svg-thumb) {border-radius:0; box-shadow:none; transform:none}
+    article :global(.svg-thumb:focus-visible) {outline:2px solid currentColor; outline-offset:-3px}
+    @media (max-width:640px) {
+        section {grid-template-columns:minmax(0,1fr)}
+        h2 {padding-top:1rem}
+        h3 {font-size:1.025rem}
+        article {padding:1.125rem 0}
+        a {gap:.75rem}
+        section + section {margin-top:1rem}
+    }
+</style>
