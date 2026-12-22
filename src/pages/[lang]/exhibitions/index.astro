@@ -101,7 +101,7 @@ const title = t("nav_exhibitions", lang);
                                     {[show.venue, show.city, period].filter(Boolean).join(", ")}
                                 </p>
                                 <ImageGallery images={[...new Set(images)]} title={show.title}
-                                    lang={lang} thumbSm={108} thumbMd={148} hideCover={false} />
+                                    lang={lang} thumbSm={200} thumbMd={260} hideCover={false} />
                             </article>
                         );
                     })}
@@ -125,7 +125,28 @@ const title = t("nav_exhibitions", lang);
     a:is(:hover,:focus-visible) svg {transform:translateX(2px); color:currentColor}
     .source {margin-top:.35rem; font-size:.875rem; line-height:1.5; color:var(--color-gray-600)}
     article :global(.svg-gallery) {margin:1rem 0 0}
-    article :global(.svg-strip) {justify-content:flex-start; gap:.625rem}
+    article :global(.svg-strip) {
+        justify-content:flex-start;
+        align-items:flex-end;
+        gap:.625rem;
+    }
+    article :global(.svg-strip > li:first-child) {max-width:100%}
+    article :global(.svg-strip > li:first-child img) {object-fit:contain; object-position:left bottom}
+    article :global(.svg-strip > li:not(:first-child)) {height:108px}
+    @media (min-width:768px) {
+        article :global(.svg-strip) {flex-wrap:nowrap}
+        article :global(.svg-strip > li:not(:first-child)) {
+            flex:0 1 auto;
+            min-width:0;
+            height:148px;
+            display:flex;
+            align-items:flex-end;
+        }
+        article :global(.svg-strip > li:not(:first-child) .svg-thumb) {
+            height:auto;
+            aspect-ratio:inherit;
+        }
+    }
     article :global(.svg-thumb) {border-radius:0; box-shadow:none; transform:none}
     article :global(.svg-thumb:focus-visible) {outline:2px solid currentColor; outline-offset:-3px}
     @media (max-width:640px) {
