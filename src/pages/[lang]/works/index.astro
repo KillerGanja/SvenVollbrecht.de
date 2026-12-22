@@ -3,69 +3,12 @@ import Layout from "../../../layouts/Layout.astro";
 import { pageDescription } from "../../../utils/seo";
 import { t } from "../../../utils/i18n";
 import ResponsiveImage from "../../../components/ResponsiveImage.astro";
-import orderData from "../../../content/ui/works-order.json";
-import { isPart, slugSet } from "../../../utils/series";
-
+import { archive as works } from "./_archive";
 export function getStaticPaths() {
     return [{ params: { lang: "de" } }, { params: { lang: "en" } }];
 }
 
 const { lang } = Astro.params;
-
-// Load entries (skeletons)
-const worksEntries = Object.entries(
-    import.meta.glob<any>("../../../content/works/*.md", {
-        eager: true,
-    }),
-);
-
-// Reihenfolge aus dem Admin ("Reihenfolge der Arbeiten"): Liste von Werk-Titeln.
-// Verglichen wird ohne Groß-/Kleinschreibung und ohne Leerzeichen am Rand.
-// Zur Sicherheit passen auch Slug und Dateiname, falls die Liste so befüllt wurde.
-const norm = (value: unknown) => String(value ?? "").trim().toLowerCase();
-const orderedKeys: string[] = (orderData?.works ?? []).map(norm);
-const position = new Map<string, number>();
-orderedKeys.forEach((key, i) => {
-    if (!position.has(key)) position.set(key, i);
-});
-
-// Serienteile (z. B. die 8 Arbeiten von "Albtraum") erscheinen nicht einzeln in der Uebersicht,
-// sondern nur auf der Seite ihres Hauptwerks.
-const allSlugs = slugSet(worksEntries.map(([, entry]) => entry.frontmatter));
-
-const works = worksEntries
-    .filter(([, entry]) => !isPart(entry.frontmatter, allSlugs))
-    .map(([path, entry]) => {
-        const fileId = path.split("/").pop()?.replace(/\.md$/, "");
-        const candidates = [
-            entry.frontmatter.title,
-            entry.frontmatter.slug,
-            fileId,
-        ].map(norm);
-        const pos = candidates
-            .map((key) => position.get(key))
-            .find((p) => p !== undefined);
-        return {
-            ...entry.frontmatter,
-            title: entry.frontmatter.title,
-            url: `/${lang}/works/${entry.frontmatter.slug}/`,
-            pos,
-        };
-    })
-    .sort((a, b) => {
-        const posA = a.pos;
-        const posB = b.pos;
-        // Beide in der Liste: Reihenfolge der Liste
-        if (posA !== undefined && posB !== undefined) return posA - posB;
-        // Neues Werk (nicht in der Liste) steht vor allen sortierten Werken
-        if (posA === undefined && posB !== undefined) return -1;
-        if (posA !== undefined && posB === undefined) return 1;
-        // Beide neu: Fallback wie bisher (order, dann Jahr absteigend)
-        const orderA = a.order ?? 9999;
-        const orderB = b.order ?? 9999;
-        if (orderA !== orderB) return orderA - orderB;
-        return (Number(b.year) || 0) - (Number(a.year) || 0);
-    });
 
 const title = t("nav_works", lang);
 ---
@@ -75,51 +18,121 @@ const title = t("nav_works", lang);
         {title}
     </h1>
 
-    {
-        works.length === 0 ? (
-            <p class="text-gray-500">Noch keine Werke angelegt.</p>
-        ) : (
-            <div class="grid grid-cols-2 gap-4 md:gap-8 md:grid-cols-3 xl:grid-cols-4">
-                {works.map((work, i) => (
-                    <a href={work.url} class="group block work-tile">
-                        <div class="aspect-[4/5] overflow-hidden bg-gray-100">
-                            {work.cover_image ? (
-                                <ResponsiveImage
-                                    src={work.cover_image}
-                                    alt=""
-                                    class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.025]"
-                                    sizes="(min-width: 1280px) min(350px, 22vw), (min-width: 768px) 30vw, 46vw"
-                                    loading={i < 4 ? "eager" : "lazy"}
-                                    fetchpriority={i < 2 ? "high" : undefined}
-                                />
-                            ) : (
-                                <div class="flex h-full w-full items-center justify-center text-gray-400">
-                                    Kein Bild
-                                </div>
-                            )}
-                        </div>
-                        <span class="work-caption"><span>{work.title}</span>{work.year && <time>{work.year}</time>}</span>
-                    </a>
-                ))}
-            </div>
-        )
-    }
+    <div class="catalog">
+        <ol class="register">
+            {works.map((work,i) => (
+                <li><a href={`/${lang}/works/${work.slug}/`} data-index={i} class="record">
+                    <span>{String(i+1).padStart(2,"0")}</span>
+                    <span>{work.title}</span>
+                </a></li>
+            ))}
+        </ol>
+        <div class="plates">
+            {works.map((work,i) => (
+                <a class="plate" href={`/${lang}/works/${work.slug}/`} data-index={i}>
+                    <figure>
+                        {work.cover_image && <ResponsiveImage src={work.cover_image} alt=""
+                            class="archive-image" sizes="(max-width:760px) 94vw, 48vw"
+                            loading={i === 0 ? "eager" : "lazy"} fetchpriority={i===0 ? "high" : undefined} />}
+                        <figcaption>
+                            <div class="plate-title"><strong>{work.title}</strong><time>{work.year}</time></div>
+                            <p>{work[`materials_${lang}`] || work.materials_de}</p>
+                            <p>{work[`dimensions_${lang}`] || work.dimensions_de}</p>
+                        </figcaption>
+                    </figure>
+                </a>
+            ))}
+        </div>
+    </div>
 </Layout>
-
+<style is:global>
+    .catalog {--mono: .8125rem/1.55 ui-monospace, "SFMono-Regular", Consolas, monospace; color:#191b20}
+    .catalog .plates {min-width:0}
+    .catalog .plate {display:block;min-width:0}
+    .catalog .plate figure {display:flex;flex-direction:column;align-items:center;margin:0}
+    .catalog .archive-image {width:100%;height:clamp(210px,calc(100svh - 25rem),58svh);object-fit:contain}
+    .catalog figcaption {width:100%;margin-top:1.25rem;border-top:1px solid #d1d5db;padding-top:1rem;
+        color:#525965;font:var(--mono);overflow-wrap:anywhere}
+    .catalog .plate-title {display:flex;align-items:baseline;justify-content:space-between;gap:.8rem;margin-bottom:.5rem}
+    .catalog strong {font-family:Arial,sans-serif;font-size:1.25rem;line-height:1.3;font-weight:500;letter-spacing:-.025em;color:#15171a}
+    .catalog p+p {margin-top:.22rem}
+    .catalog .plate:hover strong,.catalog .plate:focus-visible strong {text-decoration:underline;text-underline-offset:.2em}
+    .catalog .register {display:none}
+    .catalog .plates {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5rem 8vw}
+    .catalog.enhanced {display:grid;grid-template-columns:minmax(0,42fr) minmax(0,50fr);gap:8vw}
+    .catalog.enhanced .register {display:block}
+    .catalog.enhanced .plates {display:block;position:sticky;top:5.5rem;align-self:start}
+    .catalog .plate[hidden] {display:none}
+    .catalog .record {display:grid;grid-template-columns:3em minmax(0,1fr);align-items:baseline;gap:.65rem;
+        border-top:1px solid #d8dadd;padding:1rem 0;font:var(--mono);color:#686e76;overflow-wrap:anywhere}
+    .catalog .record span:nth-child(2) {font:400 clamp(1.05rem,1.7vw,1.75rem)/1.28 Arial,sans-serif;letter-spacing:-.035em}
+    .catalog .record.active,.catalog .record:hover {color:#121417;border-color:currentColor}
+    .catalog .record.active span:first-child:before {content:"● ";font-size:.6rem;vertical-align:middle}
+    @media(max-width:760px){
+        .catalog .plates {grid-template-columns:1fr}
+        .catalog.enhanced {display:flex;flex-direction:column-reverse;gap:0}
+        .catalog.enhanced .plates {top:4rem;background:white;z-index:2;width:100%;padding:.5rem 0 1rem}
+        .catalog .archive-image {height:clamp(135px,31svh,340px)}
+        .catalog figcaption {margin-top:.8rem;padding-top:.7rem;font-size:.75rem;line-height:1.4}
+        .catalog .plate-title {margin-bottom:.35rem}
+        .catalog strong {font-size:1.125rem}
+        .catalog .record {padding:.85rem 0;scroll-margin-top:calc(31svh + 12rem)}
+    }
+    @media(max-height:610px) and (max-width:760px) {
+        .catalog.enhanced .plates {position:static}
+    }
+    @media(max-height:610px) and (min-width:761px) {
+        .catalog .archive-image {height:35svh}
+        .catalog.enhanced .plates {max-height:calc(100svh - 6rem);overflow-y:auto}
+    }
+</style>
 <script>
-    // Keep the index position even when returning via the navigation.
-    const key = "works-position:" + document.documentElement.lang;
-    const remember = () => {
-        try { sessionStorage.setItem(key, String(scrollY)); } catch {}
-    };
-    document.querySelectorAll(".work-tile").forEach(a => a.addEventListener("click", remember));
-    window.addEventListener("pageshow", (event) => {
-        if (event.persisted || location.hash) return;
-        try {
-            const origin = document.referrer && new URL(document.referrer);
-            const returning = origin && origin.origin === location.origin && /^\/(de|en)\/works\/[^/]+/.test(origin.pathname);
-            const saved = Number(sessionStorage.getItem(key));
-            if (returning && saved > 0) requestAnimationFrame(() => scrollTo(0, saved));
-        } catch {}
-    });
+    const catalog = document.querySelector<HTMLElement>(".catalog");
+    const rows = Array.from(document.querySelectorAll<HTMLAnchorElement>(".record"));
+    const plates = Array.from(document.querySelectorAll<HTMLAnchorElement>(".plate"));
+    const archiveKey = "works-position:" + document.documentElement.lang;
+    let selected = -1;
+    function preview(index: number) {
+        if (!plates[index] || selected === index) return;
+        selected = index;
+        plates.forEach((plate,i) => {
+            plate.hidden = index !== i;
+            rows[i].classList.toggle("active",index===i);
+        });
+    }
+    if (catalog && rows.length && rows.length===plates.length) {
+        catalog.classList.add("enhanced");
+        preview(0);
+        rows.forEach((row,i)=>{
+            row.addEventListener("pointermove",e=>{
+                if(e.pointerType==="mouse" && (e.movementX || e.movementY)) preview(i);
+            });
+            row.addEventListener("focus",()=>{if(row.matches(":focus-visible"))preview(i)});
+            row.addEventListener("click",e=>{
+                if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey && e.detail && i!==selected &&
+                    matchMedia("(hover:none), (max-width:760px)").matches) {
+                    e.preventDefault();preview(i);
+                    if (innerHeight <= 610) plates[i].scrollIntoView({block:"start"});
+                }
+            });
+        });
+        for (const link of [...rows,...plates]) {
+            link.addEventListener("click",e=>{
+                if(e.defaultPrevented)return;
+                try {sessionStorage.setItem(archiveKey,String(scrollY))} catch {}
+            });
+        }
+        window.addEventListener("pageshow",e=>{
+            if(e.persisted || !document.referrer)return;
+            const source = new URL(document.referrer);
+            if(source.origin!==location.origin)return;
+            const index = rows.findIndex(a=>a.pathname===source.pathname);
+            if(index<0)return;
+            preview(index);
+            try {
+                const pos=Number(sessionStorage.getItem(archiveKey));
+                if(pos>0) requestAnimationFrame(()=>scrollTo(0,pos));
+            }catch{}
+        });
+    }
 </script>

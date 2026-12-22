@@ -1,4 +1,5 @@
 ---
+import { archive } from "./_archive";
 import Layout from "../../../layouts/Layout.astro";
 import { t } from "../../../utils/i18n";
 import { marked } from "marked";
@@ -86,6 +87,8 @@ const metaDescription =
     `${seoTitle} – ${lang === "en" ? "work by" : "Werk von"} Sven Vollbrecht${year ? ` (${year})` : ""}${materials ? `, ${materials}` : ""}.`;
 const metaImage = pickImage(frontmatter.cover_image, frontmatter.gallery_images);
 
+const archiveIndex = archive.findIndex(w => w.slug === (parent?.slug || frontmatter.slug));
+const adjacent = (delta: number) => archive[(archiveIndex + delta + archive.length) % archive.length];
 const L =
     lang === "en"
         ? { partOf: "Part of the series", overview: "Overview", prev: "Previous", next: "Next" }
@@ -120,7 +123,7 @@ const nextPart = myIndex >= 0 && n > 1 ? siblings[(myIndex + 1) % n] : null;
           "size": dimensions || undefined
         })} />
     </Fragment>
-    <div class="mx-auto max-w-screen-xl">
+    <div class="mx-auto max-w-screen-xl work-view">
         {/* Darstellung je nach Feld "Darstellung" im Admin: Slideshow (Standard) oder Galerie.
             Ein Hauptwerk mit Serienteilen zeigt stattdessen die Uebersicht seiner Teile (unten). */}
         {
@@ -173,18 +176,27 @@ const nextPart = myIndex >= 0 && n > 1 ? siblings[(myIndex + 1) % n] : null;
         }
 
         <!-- Centered Metadata Stack -->
-        <div class="mx-auto mt-9 mb-10 max-w-2xl text-center">
+        <div class="work-info mx-auto mt-6 mb-10 max-w-2xl text-center">
             <h1 class="text-xl sm:text-2xl font-medium tracking-[-0.012em] text-gray-900">
                 {title}
             </h1>
             <div
-                class="mt-2 text-gray-600 leading-relaxed"
+                class="work-spec mt-2 text-gray-600 leading-relaxed"
                 style="font-size: min(1rem, var(--metadata-font-size, 1rem));"
             >
-                {year && <p class="mb-4 text-sm tabular-nums">{year}</p>}
+                {year && <p class="mb-1 text-sm tabular-nums">{year}</p>}
                 {materials && <p class="text-gray-800">{materials}</p>}
                 {dimensions && <p class="mt-1 text-sm">{dimensions}</p>}
             </div>
+            {archiveIndex >= 0 && archive.length > 1 && !partOfSeries && (
+                <nav class="work-index" aria-label={lang === "en" ? "Works" : "Arbeiten"}>
+                    <a href={worksUrl(adjacent(-1).slug)} aria-label={L.prev + " – " + adjacent(-1).title}>←</a>
+                    <a href={`/${lang}/works/`} aria-label={L.overview} title={L.overview}>
+                        {String(archiveIndex + 1).padStart(2, "0")} / {archive.length}
+                    </a>
+                    <a href={worksUrl(adjacent(1).slug)} aria-label={L.next + " – " + adjacent(1).title}>→</a>
+                </nav>
+            )}
         </div>
 
         <!-- Left-aligned Description -->
@@ -200,3 +212,39 @@ const nextPart = myIndex >= 0 && n > 1 ? siblings[(myIndex + 1) % n] : null;
         }
     </div>
 </Layout>
+
+<style is:global>
+    .work-info .work-spec, .work-index {
+        font: 0.875rem/1.55 ui-monospace, "SFMono-Regular", Consolas, monospace !important;
+        overflow-wrap:anywhere;
+    }
+    .work-index {display:flex;align-items:center;justify-content:center;gap:12px;margin:12px auto 0;color:#58606b}
+    .work-index a {display:grid;place-items:center;min-height:44px;min-width:44px}
+    .work-index a:not(:nth-child(2)) {font:1.4rem/1 Arial,sans-serif}
+    .work-index a:hover {color:#111;text-decoration:underline;text-underline-offset:4px}
+    @media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
+        body:has(.work-view) > header, .work-view .svs button.svs-nav, .work-view .svs-count {
+            transition:opacity .45s ease;
+        }
+        body.work-quiet > header:not(:hover,:focus-within),
+        body.work-quiet .work-view .svs button.svs-nav:not(:hover,:focus-visible),
+        body.work-quiet .work-view .svs-count {opacity:.18}
+    }
+</style>
+<script>
+    let quietTimer: number;
+    function showInterface() {
+        clearTimeout(quietTimer);
+        document.body.classList.remove("work-quiet");
+        quietTimer = window.setTimeout(() => {
+            if (window.scrollY < 90 && document.querySelector(".work-view .svs") &&
+                !document.querySelector("dialog[open], header [aria-expanded=true], :focus-visible")) {
+                document.body.classList.add("work-quiet");
+            }
+        }, 2600);
+    }
+    for (const event of ["pointermove", "pointerdown", "keydown", "focusin", "scroll", "pageshow"]) {
+        window.addEventListener(event, showInterface, {passive:true});
+    }
+    showInterface();
+</script>
