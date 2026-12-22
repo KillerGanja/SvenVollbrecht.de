@@ -21,9 +21,6 @@ body_de: >-
   Der Fund ist nur der Anfang. Dann übersetze ich ihn in Material. Ich löte und verforme Metall, nähe Stoff, zerlege und repariere Mechanik, säge und verbinde Holz. Davor liegen Tage der Suche, der Recherche, des Nachdenkens, des Sortierens eigener Gefühle. Erst am Ende kommen die Stunden meiner Hände. Man sieht sie dem Werk nicht an.
 
 
-  Ich habe keine Antworten, aber ich erschaffe Impulse.
-
-
   **CV**
 
 
@@ -80,9 +77,6 @@ body_en: >-
 
 
   The find is only the beginning. Then I translate it into material. I solder and shape metal, sew fabric, take apart and repair mechanisms, saw and join wood. Before that come days of searching, research, thinking, sorting through my own feelings. Only at the end come the hours of my hands. The work does not show them.
-
-
-  I have no answers, but I create impulses.
 
 
   **CV**
