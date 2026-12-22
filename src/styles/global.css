@@ -14,3 +14,20 @@
     margin-bottom: 0 !important;
   }
 }
+
+/* Lesetexte auf Inhalts- und Werkseiten. Startseite und Presse behalten ihre Werte. */
+main:not([data-home]) .prose:not(.prose-sm) {
+  --prose-font-size: 1.125rem;
+  --prose-line-height: 1.5;
+}
+
+main:not([data-home]) .prose:not(.prose-sm) p > strong:first-child {
+  font-weight: 500;
+}
+
+/* Ausstellungstitel auf großen Bildschirmen etwas zurücknehmen. */
+@media (min-width: 641px) {
+  main .archive .entry .facts h2 {
+    font-size: clamp(1.25rem, 2vw, 1.375rem);
+  }
+}
