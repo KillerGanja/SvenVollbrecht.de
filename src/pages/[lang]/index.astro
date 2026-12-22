@@ -1,4 +1,5 @@
 ---
+import { artist, site, jsonLd, profile } from "./_identity";
 import Layout from "../../layouts/Layout.astro";
 import { t } from "../../utils/i18n";
 import { marked } from "marked";
@@ -43,23 +44,14 @@ const heroVideoSrc = useVariant ? videoUrl(frontmatter.image) : frontmatter.imag
 const heroPoster = useVariant ? posterUrl(frontmatter.image) : undefined;
 ---
 
-<Layout title={title} image={pickImage(frontmatter.image)}>
+<Layout title={title} description={profile(lang === "en").description} image={pickImage(frontmatter.image)}>
     <Fragment slot="head">
-        <script type="application/ld+json" set:html={JSON.stringify({
-          "@context": "https://schema.org",
-          "@type": "Person",
-          "name": "Sven Vollbrecht",
-          "alternateName": "Sven Vollbrecht",
-          "url": "https://svenvollbrecht.de",
-          "image": "https://upload.wikimedia.org/wikipedia/commons/a/a2/Sven_Vollbrecht_vor_seinem_Werk_SIGNS.jpg",
-          "jobTitle": "Konzeptkünstler",
-          "description": "Sven Vollbrecht ist ein deutscher Konzeptkünstler, der mit Installationen und partizipativen Formaten arbeitet.",
-          "sameAs": [
-            "https://de.wikipedia.org/wiki/Sven_Vollbrecht",
-            "https://www.instagram.com/thevollbrecht",
-            "https://www.youtube.com/@thevollbrecht",
-            "https://artfacts.net/artist/sven-vollbrecht/543167"
-          ]
+        <script type="application/ld+json" set:html={jsonLd({
+            "@graph":[
+                { ...profile(lang === "en"), image:new URL(pickImage(frontmatter.image),site).href },
+                { "@type":"WebSite", "@id":site+"/#website", url:site+"/", name:artist.name,
+                  inLanguage:["de","en"], publisher:artist }
+            ]
         })} />
     </Fragment>
     <div class="monumental">
@@ -80,7 +72,7 @@ const heroPoster = useVariant ? posterUrl(frontmatter.image) : undefined;
                 ) : (
                     <ResponsiveImage
                         src={frontmatter.image}
-                        alt="Sven Vollbrecht"
+                        alt={lang === "en" ? "Sven Vollbrecht holding a shopping net filled with fruit" : "Sven Vollbrecht mit einem mit Obst gefüllten Einkaufsnetz"}
                         class="object-contain"
                         maxVh={90}
                         loading="eager"

@@ -1,4 +1,5 @@
 ---
+import { artist, site, jsonLd } from "./_identity";
 import Layout from "../../layouts/Layout.astro";
 import { pageDescription } from "../../utils/seo";
 import { t } from "../../utils/i18n";
@@ -63,6 +64,18 @@ const title = t("nav_press", lang);
 ---
 
 <Layout title={title} description={pageDescription.press[lang as string] || pageDescription.press.de}>
+    <Fragment slot="head">
+        <script type="application/ld+json" set:html={jsonLd({
+            "@type":"CollectionPage", name:title+" | "+artist.name, url:site+"/"+lang+"/press/",
+            inLanguage:lang, about:artist,
+            mainEntity:{ "@type":"ItemList", itemListElement:processedItems.map((item,i)=>({
+                "@type":"ListItem",position:i+1,
+                item:{"@type":"CreativeWork", name:item.displayTitle, url:item.url || undefined,
+                    publisher:item.displayMedium ? {"@type":"Organization",name:item.displayMedium} : undefined,
+                    mentions:artist}
+            }))}
+        })} />
+    </Fragment>
     <h1 class="mb-12 text-3xl font-light tracking-wide text-gray-900">
         {title}
     </h1>
