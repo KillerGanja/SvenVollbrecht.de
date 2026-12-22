@@ -61,15 +61,6 @@ const exhibitions = entries
         return (Number(b.year) || 0) - (Number(a.year) || 0);
     });
 
-// Only group consecutive years so that the admin order stays intact.
-const groups: { year: string; shows: typeof exhibitions }[] = [];
-for (const show of exhibitions) {
-    const year = String(show.year ?? "");
-    const last = groups.at(-1);
-    if (last && last.year === year) last.shows.push(show);
-    else groups.push({ year, shows: [show] });
-}
-
 const title = t("nav_exhibitions", lang);
 ---
 
@@ -79,82 +70,83 @@ const title = t("nav_exhibitions", lang);
     </h1>
 
     <div class="archive">
-        {groups.map(({year, shows}, index) => (
-            <section aria-labelledby={"year-" + index}>
-                <h2 id={"year-" + index}>{year}</h2>
-                <div>
-                    {shows.map((show) => {
-                        const images = [show.cover_image, ...(show.gallery_images || [])]
-                            .filter(Boolean);
-                        const period = show["period_" + lang] || show.period_de || "";
-                        return (
-                            <article>
-                                <h3>
-                                    <a href={show.url}>
-                                        <span>{show.title}</span>
-                                        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                            <path d="M3 12h17m-7-7 7 7-7 7" />
-                                        </svg>
-                                    </a>
-                                </h3>
-                                <p class="source">
-                                    {[show.venue, show.city, period].filter(Boolean).join(", ")}
-                                </p>
-                                <ImageGallery images={[...new Set(images)]} title={show.title}
-                                    lang={lang} thumbSm={200} thumbMd={260} hideCover={false} />
-                            </article>
-                        );
-                    })}
-                </div>
-            </section>
-        ))}
+        {exhibitions.map((show) => {
+            const images = [...new Set([show.cover_image, ...(show.gallery_images || [])].filter(Boolean))];
+            const period = show["period_" + lang] || show.period_de || "";
+            return (
+                <article class:list={{ illustrated: images.length > 0 }}>
+                    <div class="entry">
+                        <div class="facts">
+                            <p class="year">{show.year}</p>
+                            <h2>
+                                <a href={show.url}>
+                                    <span>{show.title}</span>
+                                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        <path d="M5 19 19 5M6 5h13v13" />
+                                    </svg>
+                                </a>
+                            </h2>
+                            {show.venue && <p class="venue">{show.venue}</p>}
+                            {show.city && <p>{show.city}</p>}
+                            {period && <p>{period}</p>}
+                        </div>
+                        <ImageGallery images={images} title={show.title} lang={lang}
+                            thumbSm={180} thumbMd={256} hideCover={false} />
+                    </div>
+                </article>
+            );
+        })}
     </div>
 </Layout>
 
 <style>
-    .archive {max-width: 68rem}
-    section {display:grid; grid-template-columns:clamp(7rem,14vw,12rem) minmax(0,1fr); border-top:1px solid #d1d5db}
-    section + section {margin-top:2rem}
-    h2 {padding-top:1.55rem; font-size:1.125rem; font-weight:500; font-variant-numeric:tabular-nums}
-    article {padding:1.5rem 0; overflow-wrap:anywhere}
-    article + article {border-top:1px solid #e5e7eb}
-    h3 {font-size:1.125rem; line-height:1.5; font-weight:500; letter-spacing:-.012em}
-    a {display:flex; align-items:flex-start; justify-content:space-between; gap:1.5rem}
-    svg {flex:none; margin-top:.28rem; color:#697586; transition:transform .18s ease}
+    .archive {max-width:62rem}
+    article {padding:1.75rem 0; border-top:1px solid #e5e7eb}
+    .entry {position:relative; --poster:clamp(10rem,18vw,13rem); --height:calc(var(--poster) * 1.25)}
+    .facts {display:flex; flex-direction:column; justify-content:center; color:var(--color-gray-600); font-size:.9375rem; line-height:1.55; overflow-wrap:anywhere}
+    .illustrated .facts {min-height:var(--height); padding-left:calc(var(--poster) + clamp(2rem,4vw,4rem))}
+    .year {font-variant-numeric:tabular-nums; font-size:.875rem; margin-bottom:.55rem}
+    h2 {font-size:clamp(1.25rem,2vw,1.65rem); color:var(--color-gray-900); font-weight:500; line-height:1.22; letter-spacing:-.02em; margin-bottom:1rem}
+    .venue {color:var(--color-gray-900)}
+    a {display:inline-flex; gap:.75rem; align-items:baseline}
+    svg {flex:none; color:#697586; transition:transform .18s ease}
     a:is(:hover,:focus-visible) span {text-decoration:underline; text-underline-offset:.22em; text-decoration-thickness:1px}
-    a:is(:hover,:focus-visible) svg {transform:translateX(2px); color:currentColor}
-    .source {margin-top:.35rem; font-size:.875rem; line-height:1.5; color:var(--color-gray-600)}
-    article :global(.svg-gallery) {margin:1rem 0 0}
-    article :global(.svg-strip) {
-        justify-content:flex-start;
-        align-items:flex-end;
-        gap:.625rem;
+    a:is(:hover,:focus-visible) svg {transform:translate(2px,-2px); color:currentColor}
+    article :global(.svg-gallery) {margin:0}
+    article :global(.svg-strip) {overflow:visible; padding:0}
+    article :global(.svg-strip > li:first-child) {
+        position:absolute; top:0; left:0; width:var(--poster); height:var(--height); max-width:none;
     }
-    article :global(.svg-strip > li:first-child) {max-width:100%}
-    article :global(.svg-strip > li:first-child img) {object-fit:contain; object-position:left bottom}
-    article :global(.svg-strip > li:not(:first-child)) {height:108px}
-    @media (min-width:768px) {
-        article :global(.svg-strip) {flex-wrap:nowrap}
-        article :global(.svg-strip > li:not(:first-child)) {
-            flex:0 1 auto;
-            min-width:0;
-            height:148px;
-            display:flex;
-            align-items:flex-end;
-        }
-        article :global(.svg-strip > li:not(:first-child) .svg-thumb) {
-            height:auto;
-            aspect-ratio:inherit;
-        }
-    }
-    article :global(.svg-thumb) {border-radius:0; box-shadow:none; transform:none}
+    article :global(.svg-strip > li:first-child img) {object-fit:contain; object-position:center}
+    article :global(.svg-strip > li:not(:first-child)) {display:none}
+    article :global(.svg-thumb) {border-radius:0; box-shadow:none; transform:none; background:transparent}
     article :global(.svg-thumb:focus-visible) {outline:2px solid currentColor; outline-offset:-3px}
     @media (max-width:640px) {
-        section {grid-template-columns:minmax(0,1fr)}
-        h2 {padding-top:1rem}
-        h3 {font-size:1.025rem}
-        article {padding:1.125rem 0}
-        a {gap:.75rem}
-        section + section {margin-top:1rem}
+        article {padding:1.25rem 0}
+        .entry {--poster:40%; --height:clamp(9rem,47vw,15rem)}
+        .illustrated .facts {padding-left:calc(var(--poster) + 1.1rem)}
+        .facts,.year {font-size:.8125rem; line-height:1.45}
+        .year {margin-bottom:.35rem}
+        h2 {font-size:1.0625rem; margin-bottom:.65rem}
+        a {gap:.25rem}
+        svg {width:14px; height:14px}
     }
 </style>
+
+<script>
+    for (const article of document.querySelectorAll(".archive article")) {
+        const link = article.querySelector<HTMLAnchorElement>("h2 a");
+        const thumbs = article.querySelectorAll<HTMLButtonElement>(".svg-thumb");
+        const poster = thumbs[0];
+        if (!link || !poster) continue;
+        const label = document.documentElement.lang === "en" ? "Open gallery" : "Galerie öffnen";
+        poster.setAttribute("aria-label", label + " – " + link.innerText.trim() + " (" + thumbs.length + ")");
+        poster.setAttribute("aria-haspopup", "dialog");
+        link.setAttribute("aria-haspopup", "dialog");
+        link.addEventListener("click", event => {
+            if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+            event.preventDefault();
+            poster.click();
+        });
+    }
+</script>
