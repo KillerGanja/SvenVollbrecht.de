@@ -48,6 +48,16 @@ const processedBody = body
 
 const htmlContent = externalLinks(marked.parse(processedBody, { breaks: true }) as string);
 
+// Keep the bilingual CMS text as the source, including links and inline markup.
+const blocks = slug === "about"
+    ? htmlContent.split(/<p>\s*<strong>([^<]+)<\/strong>\s*<\/p>/i)
+    : [];
+const structured = blocks.length === 9 && !blocks[0].trim();
+const sections = structured ? [1,3,5,7].map(i => ({
+    heading: blocks[i].trim(),
+    content: blocks[i+1].trim(),
+})) : [];
+
 // Über mich: Anfang des Textes; Kontakt/Impressum/Datenschutz: feste Beschreibung
 const metaDescription =
     slug === "about"
@@ -57,12 +67,17 @@ const metaDescription =
 ---
 
 <Layout title={title} description={metaDescription}>
-    <div class="max-w-none w-full md:w-1/2 lg:w-1/2">
+    <div class={structured ? "artist-page" : "max-w-none w-full md:w-1/2 lg:w-1/2"}>
         <h1 class="mb-12 text-3xl font-light tracking-wide text-gray-900">
             {title}
         </h1>
 
-        <div class="prose prose-gray max-w-none" set:html={htmlContent} />
+        {structured ? sections.map(({heading, content}, index) => (
+            <section class:list={["artist-section", {statement: index === 0, profiles: index >= 2}]}>
+                <h2>{heading}</h2>
+                <div class="prose prose-gray max-w-none" set:html={content} />
+            </section>
+        )) : <div class="prose prose-gray max-w-none" set:html={htmlContent} />}
 
         {
             slug === "about" && portfolioPdf && (
@@ -96,3 +111,70 @@ const metaDescription =
         }
     </div>
 </Layout>
+
+<style is:global>
+    .artist-page {max-width:68rem}
+    .artist-section {
+        display:grid;
+        grid-template-columns:clamp(7rem,14vw,12rem) minmax(0,1fr);
+        border-top:1px solid #d1d5db;
+        padding:1.75rem 0 2.5rem;
+    }
+    .artist-section h2 {
+        font-size:1.125rem;
+        line-height:1.5;
+        font-weight:500;
+        letter-spacing:-.012em;
+        padding-right:1rem;
+        overflow-wrap:anywhere;
+    }
+    .artist-section .prose {max-width:42rem}
+    .artist-page .statement {display:block; padding:0 0 3.5rem; border:0}
+    .statement .prose {max-width:none}
+    .artist-page .statement p:first-child {
+        font-size:clamp(1.75rem,3.35vw,2.875rem);
+        line-height:1.2;
+        letter-spacing:-.028em;
+        font-weight:350;
+        text-wrap:balance;
+        margin-top:1.15rem; padding-bottom:1.5rem;
+    }
+    .artist-page .statement p:not(:first-child) {
+        max-width:42rem;
+        margin-left:clamp(7rem,14vw,12rem);
+    }
+    .artist-page .profiles {padding-bottom:1.75rem}
+    .artist-page .profiles .prose {max-width:none}
+    .artist-page .profiles p {
+        font-size:.875rem;
+        line-height:1.5;
+        color:var(--color-gray-600);
+        margin:0 !important;
+    }
+    .artist-page .profiles p + p {margin-top:1.5rem !important;padding-top:1.5rem;border-top:1px solid #e5e7eb}
+    .artist-page .profiles a {
+        display:flex; justify-content:space-between; align-items:baseline; gap:1rem;
+        margin-bottom:.35rem; color:var(--color-gray-900);
+        font-size:1.125rem; font-weight:500; letter-spacing:-.012em;
+    }
+    .artist-page .profiles a + br {display:none}
+    .artist-page .profiles a::after {
+        content:""; width:18px; height:18px; flex:none; align-self:center;
+        background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23697586' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 19 19 5M6 5h13v13'/%3E%3C/svg%3E") center/contain no-repeat;
+        transition:transform .18s ease;
+    }
+    .artist-page .profiles a:is(:hover,:focus-visible) {text-decoration:underline;text-decoration-thickness:1px}
+    .artist-page .profiles a:is(:hover,:focus-visible)::after {transform:translate(2px,-2px)}
+    @media(max-width:1100px) {
+        .artist-section {grid-template-columns:11rem minmax(0,1fr)}
+        .artist-page .statement p:not(:first-child) {margin-left:11rem}
+    }
+    @media(max-width:760px) {
+        .artist-section {display:block;padding:1.5rem 0 2rem}
+        .artist-section h2 {margin-bottom:1rem}
+        .artist-page .statement {padding-bottom:2rem}
+        .artist-page .statement p:first-child {margin-top:1rem; padding-bottom:.75rem}
+        .artist-page .statement p:not(:first-child) {margin-left:0}
+        .artist-page .profiles a {font-size:1.025rem}
+    }
+</style>
