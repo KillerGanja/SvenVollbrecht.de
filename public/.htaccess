@@ -68,6 +68,10 @@ RewriteRule ^_astro/ - [E=ASTRO_ASSET:1]
   Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
 </IfModule>
 
+# Alte Biografielinks in beiden Sprachen erhalten.
+RewriteRule ^about-me/?$ /de/about/ [R=301,L]
+RewriteRule ^(de|en)/about-me/?$ /$1/about/ [R=301,L]
+
 # Redirect legacy work paths to localized works paths
 RewriteRule ^trust/?$ /de/works/trust/ [R=301,L]
 RewriteRule ^circle/?$ /de/works/circle/ [R=301,L]
