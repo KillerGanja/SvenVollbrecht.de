@@ -129,20 +129,7 @@ const metaDescription =
         overflow-wrap:anywhere;
     }
     .artist-section .prose {max-width:42rem}
-    .artist-page .statement {display:block; padding:0 0 3.5rem; border:0}
-    .statement .prose {max-width:none}
-    .artist-page .statement p:first-child {
-        font-size:clamp(1.75rem,3.35vw,2.875rem);
-        line-height:1.2;
-        letter-spacing:-.028em;
-        font-weight:350;
-        text-wrap:balance;
-        margin-top:1.15rem; padding-bottom:1.5rem;
-    }
-    .artist-page .statement p:not(:first-child) {
-        max-width:42rem;
-        margin-left:clamp(7rem,14vw,12rem);
-    }
+    .artist-page .statement {padding:0 0 3.5rem; border:0}
     .artist-page .profiles {padding-bottom:1.75rem}
     .artist-page .profiles .prose {max-width:none}
     .artist-page .profiles p {
@@ -167,14 +154,11 @@ const metaDescription =
     .artist-page .profiles a:is(:hover,:focus-visible)::after {transform:translate(2px,-2px)}
     @media(max-width:1100px) {
         .artist-section {grid-template-columns:11rem minmax(0,1fr)}
-        .artist-page .statement p:not(:first-child) {margin-left:11rem}
     }
     @media(max-width:760px) {
         .artist-section {display:block;padding:1.5rem 0 2rem}
         .artist-section h2 {margin-bottom:1rem}
         .artist-page .statement {padding-bottom:2rem}
-        .artist-page .statement p:first-child {margin-top:1rem; padding-bottom:.75rem}
-        .artist-page .statement p:not(:first-child) {margin-left:0}
         .artist-page .profiles a {font-size:1.025rem}
     }
 </style>
