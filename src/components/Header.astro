@@ -42,7 +42,7 @@ const homeHref = getRelativeLocaleUrl(lang, "/");
                     links.map((link) => (
                         <a
                             href={link.href}
-                        aria-current={Astro.url.pathname.replace(/\/$/, "") === link.href ? "page" : Astro.url.pathname.startsWith(link.href + "/") ? "location" : undefined}
+                        aria-current={Astro.url.pathname === link.href ? "page" : Astro.url.pathname.startsWith(link.href) ? "location" : undefined}
                             class="text-sm font-medium text-gray-600 transition-colors hover:text-gray-900"
                         >
                             {link.label}
@@ -90,7 +90,7 @@ const homeHref = getRelativeLocaleUrl(lang, "/");
                 links.map((link) => (
                     <a
                         href={link.href}
-                        aria-current={Astro.url.pathname.replace(/\/$/, "") === link.href ? "page" : Astro.url.pathname.startsWith(link.href + "/") ? "location" : undefined}
+                        aria-current={Astro.url.pathname === link.href ? "page" : Astro.url.pathname.startsWith(link.href) ? "location" : undefined}
                         class="text-sm font-medium text-gray-600 transition-colors hover:text-gray-900"
                     >
                         {link.label}
