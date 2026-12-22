@@ -6,7 +6,7 @@ year: 2026
 materials_de: Holzstuhl, Kaugummis
 materials_en: chewing gum on a wooden chair
 dimensions_de: "57 × 38 × 35 cm, Sitzhöhe: 32 cm"
-dimensions_en: "23.6 × 15.7 × 13.8 in, Seat height:  13.8 in"
+dimensions_en: "22.4 × 15.0 × 13.8 in., Seat height: 12.6 in."
 description_de: >-
   *Partizipatorische Prozessarbeit*
 

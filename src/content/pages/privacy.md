@@ -1,96 +1,65 @@
 ---
 title: Datenschutz
-body_de: >-
-  **1. Datenschutz auf einen Blick**
+body_de: |-
+  **1. Verantwortlicher**
 
-  Der Betreiber dieser Seiten nimmt den Schutz Ihrer persönlichen Daten sehr ernst. Wir behandeln Ihre personenbezogenen Daten vertraulich und entsprechend der gesetzlichen Datenschutzvorschriften sowie dieser Datenschutzerklärung.
+  Verantwortlich für die Verarbeitung personenbezogener Daten auf dieser Website ist Sven Vollbrecht. Die Kontaktdaten finden Sie im [Impressum](/de/impressum/). Sie erreichen mich unter [studio@svenvollbrecht.de](mailto:studio@svenvollbrecht.de).
 
+  **2. Hosting und Serverprotokolle**
 
-  **2. Datenerfassung auf unserer Website**
+  Die STRATO GmbH, Otto-Ostrowski-Straße 7, 10249 Berlin, stellt den Webspace bereit. Beim Seitenaufruf verarbeitet STRATO technische Daten wie IP-Adresse, Zeitpunkt, angeforderte Seite, übertragene Datenmenge, Status der Anfrage sowie Angaben zu Browser, Betriebssystem und gegebenenfalls zur verweisenden Seite. Ohne die Übermittlung der technisch erforderlichen Daten lässt sich die Website nicht aufrufen.
 
-  Hosting durch Strato:
+  Die Verarbeitung dient der zuverlässigen Bereitstellung der Website, der Fehleranalyse und dem Schutz vor Angriffen. Darin liegt mein berechtigtes Interesse nach Art. 6 Abs. 1 Buchst. f DSGVO. STRATO speichert IP-Adressen zur Abwehr und Erkennung von Angriffen nach eigenen Angaben höchstens sieben Tage. Die im Kundenbereich verfügbaren Zugriffsprotokolle reichen bis zu sechs Wochen zurück. Diese Frist ist von der Speicherdauer der vollständigen IP-Adresse zu unterscheiden.
 
-  Unsere Website wird bei Strato gehostet (Strato AG, Otto-Ostrowski-Straße 7, 10249 Berlin). Wenn Sie unsere Website besuchen, erfasst Strato verschiedene Log-Files inklusive Ihrer IP-Adressen. Details entnehmen Sie der Datenschutzerklärung von Strato.
+  **3. Kontakt**
 
+  Wenn Sie mich per E-Mail oder telefonisch kontaktieren, verarbeite ich Ihre Kontaktdaten und den Inhalt Ihrer Anfrage, um Ihnen zu antworten. Für die Anbahnung oder Durchführung eines Vertrags mit Ihnen gilt Art. 6 Abs. 1 Buchst. b DSGVO. Bei anderen Anfragen ist mein berechtigtes Interesse an der Kommunikation mit Ihnen die Grundlage nach Art. 6 Abs. 1 Buchst. f DSGVO. Die jeweiligen Kommunikationsanbieter sind an der Übermittlung beteiligt.
 
-  **Server-Log-Dateien**
+  Anfragen werden nach abschließender Bearbeitung gelöscht, sobald sie für Rückfragen oder zur Geltendmachung oder Abwehr von Ansprüchen nicht mehr erforderlich sind. Bestehen gesetzliche Aufbewahrungspflichten, bleiben die betroffenen Unterlagen bis zum Ablauf der jeweiligen Frist gespeichert.
 
-  Der Provider der Seiten erhebt und speichert automatisch Informationen in so genannten Server-Log-Dateien, die Ihr Browser automatisch an uns übermittelt. Dies sind:
+  **4. Speicherung im Browser und externe Links**
 
+  Die öffentlichen Portfolioseiten verwenden keine Analyse- oder Werbe-Cookies. Beim Öffnen einer Arbeit merkt sich der Browser die Position in der Werkübersicht für die Rückkehr zur selben Stelle. Dafür wird nur die Scrollposition je Sprache im Sitzungsspeicher (sessionStorage) des Tabs abgelegt. Sie wird nicht an den Server übertragen und beim Ende der Browsersitzung gelöscht.
 
-  * Browsertyp und Browserversion
+  Externe Seiten, etwa Instagram, ArtFacts oder Presseartikel, werden erst über den jeweiligen Link aufgerufen. Beim Aufruf erhält der jeweilige Anbieter unter anderem Ihre IP-Adresse. Für die weitere Verarbeitung gelten seine Datenschutzhinweise.
 
-  * verwendetes Betriebssystem
+  **5. Ihre Rechte**
 
-  * Referrer URL
+  Je nach gesetzlichen Voraussetzungen haben Sie das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung und Datenübertragbarkeit. Sie können sich bei einer Datenschutzaufsichtsbehörde beschweren, insbesondere bei der Berliner Beauftragten für Datenschutz und Informationsfreiheit.
 
-  * Hostname des zugreifenden Rechners
+  **Widerspruchsrecht**
 
-  * Uhrzeit der Serveranfrage
+  Bei einer Verarbeitung aufgrund berechtigter Interessen können Sie aus Gründen, die sich aus Ihrer besonderen Situation ergeben, jederzeit widersprechen. Ich beende die Verarbeitung dann, sofern ich keine überwiegenden zwingenden schutzwürdigen Gründe nachweisen kann und die Verarbeitung nicht zur Geltendmachung, Ausübung oder Verteidigung von Rechtsansprüchen erforderlich ist.
+body_en: |-
+  **1. Controller**
 
-  * IP-Adresse
-    Eine Zusammenführung dieser Daten mit anderen Datenquellen wird nicht vorgenommen. Grundlage für die Datenverarbeitung ist Art. 6 Abs. 1 lit. f DSGVO, der die Verarbeitung von Daten zur Erfüllung eines Vertrags oder vorvertraglicher Maßnahmen gestattet.
+  Sven Vollbrecht is responsible for processing personal data on this website. Contact details are available in the [legal notice](/en/impressum/). You can reach me at [studio@svenvollbrecht.de](mailto:studio@svenvollbrecht.de).
 
-  **Kontakt per E-Mail**
+  **2. Hosting and server logs**
 
-  Wenn Sie uns per E-Mail Anfragen zukommen lassen, werden Ihre Angaben aus der E-Mail inklusive der von Ihnen dort angegebenen Kontaktdaten zwecks Bearbeitung der Anfrage und für den Fall von Anschlussfragen bei uns gespeichert. Diese Daten geben wir nicht ohne Ihre Einwilligung weiter.
+  STRATO GmbH, Otto-Ostrowski-Straße 7, 10249 Berlin, Germany, hosts this website. When you visit, STRATO processes technical data such as your IP address, the time of the request, the page requested, the amount of data transferred, the response status, browser and operating system information and, where available, the referring page. The site cannot be delivered without the necessary technical data.
 
+  My legitimate interests under Article 6(1)(f) GDPR are keeping the website available, diagnosing errors and preventing attacks. STRATO states that it retains IP addresses for up to seven days to detect and prevent attacks. Access logs available in the customer account cover up to six weeks. This period is distinct from the retention period for full IP addresses.
 
-  **3. Analyse-Tools und Werbung**
+  **3. Contact**
 
-  Wir nutzen keine Tracking-Tools (wie Google Analytics), setzen keine Cookies ein und binden keine externen Dienste (wie Google Fonts oder Social Media Plugins) ein.
+  When you contact me by email or phone, I process your contact details and the content of your enquiry to respond. Where the enquiry concerns entering into or performing a contract with you, Article 6(1)(b) GDPR applies. For other enquiries, Article 6(1)(f) GDPR applies on the basis of my legitimate interest in communicating with you. The relevant communication providers are involved in transmission.
 
+  I delete enquiries after resolving them once they are no longer needed for follow-up questions or legal claims. Where statutory retention periods apply, I keep the relevant documents until those periods expire.
 
-  **4. Ihre Rechte**
+  **4. Browser storage and external links**
 
-  Sie haben jederzeit das Recht, unentgeltlich Auskunft über Herkunft, Empfänger und Zweck Ihrer gespeicherten personenbezogenen Daten zu erhalten. Sie haben außerdem ein Recht, die Berichtigung, Sperrung oder Löschung dieser Daten zu verlangen.
-body_en: >-
-  **1. Data Protection at a Glance**\
+  The public portfolio pages use no analytics or advertising cookies. When you open a work, your browser remembers your position in the works overview so you can return to it. Only the scroll position for each language is stored in the tab’s session storage (sessionStorage). It is not sent to the server and is cleared when the browsing session ends.
 
-  The operator of these pages takes the protection of your personal data very seriously. We treat your personal data confidentially and in accordance with the statutory data protection regulations and this Privacy Policy.
+  External sites such as Instagram, ArtFacts or press articles open when you follow the relevant link. The provider then receives information including your IP address. Its own privacy notice applies to subsequent processing.
 
+  **5. Your rights**
 
-  **2. Data Collection on our Website**\
+  Subject to the applicable legal requirements, you have rights of access, rectification, erasure, restriction of processing and data portability. You may lodge a complaint with a data protection supervisory authority, including the Berlin Commissioner for Data Protection and Freedom of Information.
 
-  Hosting by Strato:\
+  **Right to object**
 
-  Our website is hosted by Strato (Strato AG, Otto-Ostrowski-Straße 7, 10249 Berlin). When you visit our website, Strato collects various log files, including your IP addresses. For details, please refer to Strato's privacy policy.
-
-
-  **Server-Log-Files**\
-
-  The provider of the pages automatically collects and stores information in so-called server log files, which your browser automatically transmits to us. These are:
-
-
-  * Browser type and version
-
-  * Operating system used
-
-  * Referrer URL
-
-  * Hostname of the accessing computer
-
-  * Time of the server request
-
-  * IP address
-
-
-  This data will not be merged with other data sources. The basis for data processing is Art. 6 (1) (f) GDPR, which permits the processing of data for the fulfillment of a contract or pre-contractual measures.
-
-
-  **Contact via Email**\
-
-  If you send us inquiries via email, your details from the email, including the contact details you provided there, will be stored by us for the purpose of processing the inquiry and in case of follow-up questions. We do not pass on this data without your consent.
-
-
-  **3. Analysis Tools and Advertising**\
-
-  We do not use tracking tools (such as Google Analytics), we do not use cookies, and we do not integrate external services (such as Google Fonts or social media plugins).
-
-
-  **4. Your Rights**
-
-  You have the right at any time to receive information free of charge about the origin, recipient, and purpose of your stored personal data. You also have the right to request the correction, blocking, or deletion of this data.
+  Where processing is based on legitimate interests, you may object at any time on grounds relating to your particular situation. I will stop processing your data unless I can demonstrate compelling legitimate grounds that override your interests, rights and freedoms or the processing is necessary to establish, exercise or defend legal claims.
 slug: privacy
 lang: de
 ---

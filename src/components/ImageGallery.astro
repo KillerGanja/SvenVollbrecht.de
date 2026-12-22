@@ -224,6 +224,11 @@ const sizesFor = (ratio: number) =>
     max-width: calc(var(--svg-h) * 1.9); /* sehr breite Bilder werden seitlich beschnitten */
   }
 
+  .svg-gallery.svg-wrap .svg-strip > li {
+    max-width: min(100%, calc(var(--svg-h) * 1.9));
+  }
+  .svg-gallery.svg-wrap .svg-thumb img {object-fit:contain}
+  .svg-gallery.svg-wrap .svg-thumb {background:transparent}
   .svg-thumb {
     position: relative;
     display: block;
@@ -436,6 +441,7 @@ const sizesFor = (ratio: number) =>
       lb.hidden = true;
       lb.setAttribute("role", "dialog");
       lb.setAttribute("aria-modal", "true");
+      lb.setAttribute("aria-label", items[0].alt || (document.documentElement.lang === "de" ? "Bildergalerie" : "Image gallery"));
       lb.innerHTML =
         '<button type="button" class="svg-close" aria-label="' + L.close + '">' +
         '<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>' +
@@ -552,6 +558,18 @@ const sizesFor = (ratio: number) =>
     }
 
     function onKey(e) {
+      if (e.key === "Tab") {
+        const nodes = Array.from(lb.querySelectorAll("button:not(:disabled), video[controls], a[href], input:not(:disabled), [tabindex]"))
+          .filter(el => el.tabIndex >= 0 && el.getClientRects().length > 0 && !el.hidden);
+        const first = nodes[0], last = nodes[nodes.length - 1];
+        if (!first) return;
+        if (!lb.contains(document.activeElement) ||
+            document.activeElement === (e.shiftKey ? first : last)) {
+          e.preventDefault();
+          (e.shiftKey ? last : first).focus();
+        }
+        return;
+      }
       if (e.key === "Escape") {
         close();
         return;
@@ -570,6 +588,12 @@ const sizesFor = (ratio: number) =>
       lb.querySelector(".svg-next").hidden = single;
       counter.hidden = single;
       lb.hidden = false;
+      for (const sibling of document.body.children) {
+        if (sibling !== lb && !sibling.inert && sibling.matches("header, main, footer, a.skip-main")) {
+          sibling.inert = true;
+          sibling.setAttribute("data-gallery-inert", "");
+        }
+      }
       document.documentElement.style.overflow = "hidden";
       document.addEventListener("keydown", onKey);
       show(i);
@@ -582,6 +606,10 @@ const sizesFor = (ratio: number) =>
       if (v) v.pause();
       stage.replaceChildren();
       lb.hidden = true;
+      document.querySelectorAll("[data-gallery-inert]").forEach(el => {
+        el.inert = false;
+        el.removeAttribute("data-gallery-inert");
+      });
       document.documentElement.style.overflow = "";
       document.removeEventListener("keydown", onKey);
       if (lastFocus && lastFocus.focus) lastFocus.focus();

@@ -1,12 +1,12 @@
 ---
 title: Impressum
 body_de: >-
-  **Angaben gemäß § 5 TMG:**
+  **Angaben gemäß § 5 DDG:**
 
 
   Sven Vollbrecht
 
-  Brunhildstraße
+  Brunhildstraße 6
 
   10829 Berlin
 
@@ -18,12 +18,12 @@ body_de: >-
   Mobil: [+49 179 7139508](tel:+491797139508)
 
 
-  **Verantwortlich für den Inhalt nach § 55 Abs. 2 RStV:**
+  **Inhaltlich verantwortlich (soweit § 18 Abs. 2 MStV anwendbar ist):**
 
 
   Sven Vollbrecht
 
-  Brunhildstraße
+  Brunhildstraße 6
 
   10829 Berlin
 
@@ -37,12 +37,12 @@ body_de: >-
 
   © alle Abbildungen: Sven Vollbrecht
 body_en: >-
-  **Information according to § 5 TMG (Telemedia Act):**
+  **Information according to Section 5 of the German Digital Services Act (DDG):**
 
 
   Sven Vollbrecht
 
-  Brunhildstraße
+  Brunhildstraße 6
 
   10829 Berlin
 
@@ -56,14 +56,16 @@ body_en: >-
   Mobile: [+49 179 7139508](tel:+491797139508)
 
 
-  **Responsible for content according to § 55 Abs. 2 RStV:**
+  **Responsible for content where Section 18 (2) of the German Interstate Media Treaty (MStV) applies:**
 
 
   Sven Vollbrecht
 
-  Brunhildstraße
+  Brunhildstraße 6
 
   10829 Berlin
+
+  Germany
 
 
   **Copyright**
