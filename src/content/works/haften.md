@@ -3,13 +3,12 @@ title: HAFTEN
 slug: haften
 order: 9999
 year: 2026
-materials_de: Holzstuhl, Kaugummis
-materials_en: chewing gum on a wooden chair
+materials_de: Partizipatorische Prozessarbeit, Holzstuhl, Kaugummis
+materials_en: Participatory process-based artwork, chewing gum on a wooden chair
 dimensions_de: "57 × 38 × 35 cm, Sitzhöhe: 32 cm"
 dimensions_en: "22.4 × 15.0 × 13.8 in., Seat height: 12.6 in."
 description_de: >-
-  *Partizipatorische Prozessarbeit*
-
+  
 
   In HAFTEN nutze ich einen Stuhl als materiellen Träger einer fortlaufenden kollektiven Handlung. Ich lade die Besucher:innen ein, ihren eigenen gekauten Kaugummi auf dem Stuhl zu hinterlassen und dadurch aktiv an der Entstehung und kontinuierlichen Veränderung des Kunstwerks mitzuwirken.
 
