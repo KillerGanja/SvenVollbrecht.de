@@ -1,31 +1,21 @@
 ---
 title: Kontakt
-body_de: >-
-  **STUDIO**\
+body_de: |-
+  **Sven Vollbrecht**
+  10829 Berlin, Deutschland
 
-  \
-
-  10829 Berlin\
-
-  Deutschland
-
-  [+49 179 7139508](tel:+491797139508)\
-
-  \
-
-  [E-Mail](mailto:studio@svenvollbrecht.de) | [Instagram](https://www.instagram.com/thevollbrecht/)
-body_en: >-
-  **STUDIO**
-
-
-  10829 Berlin
-
-  Germany
-
+  [studio@svenvollbrecht.de](mailto:studio@svenvollbrecht.de)
   [+49 179 7139508](tel:+491797139508)
 
+  [Instagram](https://www.instagram.com/thevollbrecht/)
+body_en: |-
+  **Sven Vollbrecht**
+  10829 Berlin, Germany
 
-  [Email](mailto:studio@svenvollbrecht.de) | [Instagram](https://www.instagram.com/thevollbrecht/)
+  [studio@svenvollbrecht.de](mailto:studio@svenvollbrecht.de)
+  [+49 179 7139508](tel:+491797139508)
+
+  [Instagram](https://www.instagram.com/thevollbrecht/)
 slug: contact
 lang: de
 ---

@@ -77,7 +77,7 @@ const metaDescription =
                 <h2>{heading}</h2>
                 <div class="prose prose-gray max-w-none" set:html={content} />
             </section>
-        )) : <div class="prose prose-gray max-w-none" set:html={htmlContent} />}
+        )) : <div class:list={["prose prose-gray max-w-none", { "contact-details": slug === "contact" }]} set:html={htmlContent} />}
 
         {
             slug === "about" && portfolioPdf && (
@@ -161,4 +161,19 @@ const metaDescription =
         .artist-page .statement {padding-bottom:2rem}
         .artist-page .profiles a {font-size:1.025rem}
     }
+    .contact-details {
+        color:var(--color-gray-600);
+        overflow-wrap:anywhere;
+    }
+    .contact-details strong {color:var(--color-gray-900)}
+    .contact-details p + p {margin-top:1.75rem}
+    .contact-details a {
+        display:inline-block;
+        max-width:100%;
+        color:inherit;
+        line-height:1.8;
+        text-decoration:none;
+        text-underline-offset:.2em;
+    }
+    .contact-details a:is(:hover,:focus-visible) {text-decoration:underline}
 </style>
