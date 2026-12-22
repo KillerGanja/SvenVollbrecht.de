@@ -1,5 +1,4 @@
 ---
-import { archive } from "./_archive";
 import Layout from "../../../layouts/Layout.astro";
 import { t } from "../../../utils/i18n";
 import { marked } from "marked";
@@ -87,12 +86,6 @@ const metaDescription =
     `${seoTitle} – ${lang === "en" ? "work by" : "Werk von"} Sven Vollbrecht${year ? ` (${year})` : ""}${materials ? `, ${materials}` : ""}.`;
 const metaImage = pickImage(frontmatter.cover_image, frontmatter.gallery_images);
 
-const archiveIndex = archive.findIndex(w => w.slug === (parent?.slug || frontmatter.slug));
-const adjacent = (delta: number) => archive[(archiveIndex + delta + archive.length) % archive.length];
-const L =
-    lang === "en"
-        ? { partOf: "Part of the series", overview: "Overview", prev: "Previous", next: "Next" }
-        : { partOf: "Teil der Serie", overview: "Übersicht", prev: "Zurück", next: "Weiter" };
 // Rundlauf: nach dem letzten Teil kommt wieder der erste, vor dem ersten der letzte
 const n = siblings.length;
 const prevPart = myIndex >= 0 && n > 1 ? siblings[(myIndex - 1 + n) % n] : null;
@@ -188,15 +181,6 @@ const nextPart = myIndex >= 0 && n > 1 ? siblings[(myIndex + 1) % n] : null;
                 {materials && <p class="text-gray-800">{materials}</p>}
                 {dimensions && <p class="mt-1 text-sm">{dimensions}</p>}
             </div>
-            {archiveIndex >= 0 && archive.length > 1 && !partOfSeries && (
-                <nav class="work-index" aria-label={lang === "en" ? "Works" : "Arbeiten"}>
-                    <a href={worksUrl(adjacent(-1).slug)} aria-label={L.prev + " – " + adjacent(-1).title}>←</a>
-                    <a href={`/${lang}/works/`} aria-label={L.overview} title={L.overview}>
-                        {String(archiveIndex + 1).padStart(2, "0")} / {archive.length}
-                    </a>
-                    <a href={worksUrl(adjacent(1).slug)} aria-label={L.next + " – " + adjacent(1).title}>→</a>
-                </nav>
-            )}
         </div>
 
         <!-- Left-aligned Description -->
@@ -214,14 +198,10 @@ const nextPart = myIndex >= 0 && n > 1 ? siblings[(myIndex + 1) % n] : null;
 </Layout>
 
 <style is:global>
-    .work-info .work-spec, .work-index {
+    .work-info .work-spec {
         font: 0.875rem/1.55 ui-monospace, "SFMono-Regular", Consolas, monospace !important;
         overflow-wrap:anywhere;
     }
-    .work-index {display:flex;align-items:center;justify-content:center;gap:12px;margin:12px auto 0;color:#58606b}
-    .work-index a {display:grid;place-items:center;min-height:44px;min-width:44px}
-    .work-index a:not(:nth-child(2)) {font:1.4rem/1 Arial,sans-serif}
-    .work-index a:hover {color:#111;text-decoration:underline;text-underline-offset:4px}
     @media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
         body:has(.work-view) > header, .work-view .svs button.svs-nav, .work-view .svs-count {
             transition:opacity .45s ease;
