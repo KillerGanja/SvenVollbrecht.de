@@ -2,11 +2,9 @@
 title: Startseite
 image: /uploads/netz02a.jpg
 body_de: |-
-  # Konzeptkünstler aus Berlin.
-  Installationen, Video, Readymade, partizipativ
+  # Ich mache Kunst, weil ich zwanzig Jahre für andere gesprochen habe und jetzt an der Reihe bin, für mich zu sprechen.
 slug: home
 lang: de
 body_en: |-
-  # Conceptual artist based in Berlin.
-  Installation, video, readymade, participatory
+  # I make art because I spent twenty years speaking for others and now it is my turn to speak for myself.
 ---

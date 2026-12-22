@@ -1,5 +1,17 @@
 RewriteEngine On
 
+# .com ist der englische Einstieg. Auch alte Direktlinks behalten ihr Ziel.
+RewriteCond %{HTTP_HOST} ^(www\.)?svenvollbrecht\.com$ [NC]
+RewriteRule ^(?:(?:de|en)/)?about-me/?$ https://svenvollbrecht.de/en/about/ [R=301,L]
+RewriteCond %{HTTP_HOST} ^(www\.)?svenvollbrecht\.com$ [NC]
+RewriteRule ^(?:(?:de|en)/?)?$ https://svenvollbrecht.de/en/ [R=301,L]
+RewriteCond %{HTTP_HOST} ^(www\.)?svenvollbrecht\.com$ [NC]
+RewriteRule ^(?:de|en)/(.+)$ https://svenvollbrecht.de/en/$1 [R=301,L]
+RewriteCond %{HTTP_HOST} ^(www\.)?svenvollbrecht\.com$ [NC]
+RewriteRule ^(trust|circle)/?$ https://svenvollbrecht.de/en/works/$1/ [R=301,L]
+RewriteCond %{HTTP_HOST} ^(www\.)?svenvollbrecht\.com$ [NC]
+RewriteRule ^ https://svenvollbrecht.de%{REQUEST_URI} [R=301,L]
+
 # Startseite direkt zur deutschen Fassung leiten (auch ohne JavaScript).
 RewriteCond %{HTTP_HOST} ^(www\.)?svenvollbrecht\.de$ [NC]
 RewriteRule ^$ https://svenvollbrecht.de/de/ [R=301,L]
