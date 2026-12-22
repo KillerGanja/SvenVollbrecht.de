@@ -11,6 +11,6 @@ gallery_images:
   - /uploads/albtraum02.jpg
 lang: de
 materials_en: Basement lamp, music box, various toys.
-dimensions_de: 29 x 23 cm
-dimensions_en: 29 x 23 cm
+dimensions_de: "33 × 27 × 18 cm"
+dimensions_en: "33 × 27 × 18 cm (13.0 × 10.6 × 7.1 in.)"
 ---
