@@ -94,6 +94,13 @@ const hreflang = [
       #mobile-menu nav a {padding-block:.8rem}
       main .prose {line-height:max(1.55,var(--prose-line-height))!important;font-size:clamp(1rem,1rem + .25vw,var(--prose-font-size))!important;overflow-wrap:anywhere}
       main h1 {text-wrap:balance}
+      /* Align the first content edge with the press archive. */
+      main#main > div:has(> .contact-details) {width:100%;max-width:68rem}
+      main#main h1 + :is(.catalog,.contact-details),
+      main#main .artist-page > h1 + .artist-section.statement {
+          border-top:1px solid #d1d5db;
+          padding-top:1.5rem;
+      }
       main .prose a {text-underline-offset:.2em}
       main[data-home] {display:grid;align-content:center;padding-block:clamp(1rem,3vh,2.5rem)}
       main[data-home]>div {margin-top:0}
