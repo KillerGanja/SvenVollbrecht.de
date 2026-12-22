@@ -1,4 +1,5 @@
 ---
+import { artist, site, jsonLd, profile } from "./_identity";
 import Layout from "../../layouts/Layout.astro";
 import { t } from "../../utils/i18n";
 import { marked } from "marked";
@@ -66,7 +67,14 @@ const metaDescription =
           pageDescription[slug as string]?.de;
 ---
 
-<Layout title={title} description={metaDescription}>
+<Layout title={slug === "about" ? (lang === "en" ? "About Sven Vollbrecht | Conceptual Artist in Berlin" : "Über Sven Vollbrecht | Konzeptkünstler in Berlin") : title}
+    description={slug === "about" ? (lang === "en" ? "Artist statement, biography and portfolio of Sven Vollbrecht. From commercial photography and directing to conceptual art in Berlin." : "Künstlerstatement, Biografie und Portfolio von Sven Vollbrecht. Sein Weg von der Werbefotografie und Regie zur Konzeptkunst in Berlin.") : metaDescription}>
+    <Fragment slot="head">
+        {slug === "about" && <script type="application/ld+json" set:html={jsonLd({
+            "@type":"ProfilePage", url:site+"/"+lang+"/about/", inLanguage:lang,
+            mainEntity:profile(lang === "en")
+        })} />}
+    </Fragment>
     <div class={structured ? "artist-page" : "max-w-none w-full md:w-1/2 lg:w-1/2"}>
         <h1 class="mb-12 text-3xl font-light tracking-wide text-gray-900">
             {title}

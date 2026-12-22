@@ -1,4 +1,5 @@
 ---
+import { artist, site, jsonLd } from "../_identity";
 import Layout from "../../../layouts/Layout.astro";
 import { t } from "../../../utils/i18n";
 import { marked } from "marked";
@@ -46,7 +47,17 @@ const metaDescription =
 const metaImage = pickImage(frontmatter.cover_image, frontmatter.gallery_images);
 ---
 
-<Layout title={title} description={metaDescription} image={metaImage}>
+<Layout title={[title.trim(), lang === "en" ? "Exhibition" : "Ausstellung", city.split(",")[0], frontmatter.year].filter(Boolean).join(" – ")} description={metaDescription} image={metaImage}>
+    <Fragment slot="head">
+        <script type="application/ld+json" set:html={jsonLd({
+            "@type":"WebPage", name:title, inLanguage:lang,
+            url:site+"/"+lang+"/exhibitions/"+slug+"/", description:metaDescription,
+            about:artist, genre:lang === "en" ? "Art exhibition" : "Kunstausstellung",
+            temporalCoverage:frontmatter.year ? String(frontmatter.year) : undefined,
+            contentLocation:venue ? {"@type":"Place",name:venue,address:city || undefined} : undefined,
+            image:new URL(metaImage,site).href
+        })} />
+    </Fragment>
     <div class="mx-auto max-w-screen-xl">
         <h1 class="mb-4 text-3xl font-light tracking-wide text-gray-900">
             {title}
@@ -66,7 +77,7 @@ const metaImage = pickImage(frontmatter.cover_image, frontmatter.gallery_images)
         <ImageGallery
             images={frontmatter.gallery_images}
             cover={frontmatter.cover_image}
-            title={title}
+            title={[title, venue, city, frontmatter.year].filter(Boolean).join(", ")}
             lang={lang}
             hideCover={false}
             thumbSm={220}

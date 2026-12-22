@@ -1,4 +1,5 @@
 ---
+import { artist, site, jsonLd } from "../_identity";
 import Layout from "../../../layouts/Layout.astro";
 import { pageDescription } from "../../../utils/seo";
 import { t } from "../../../utils/i18n";
@@ -65,6 +66,16 @@ const title = t("nav_exhibitions", lang);
 ---
 
 <Layout title={title} description={pageDescription.exhibitions[lang as string] || pageDescription.exhibitions.de}>
+    <Fragment slot="head">
+        <script type="application/ld+json" set:html={jsonLd({
+            "@type":"CollectionPage", name:title+" | "+artist.name, url:site+"/"+lang+"/exhibitions/",
+            inLanguage:lang, about:artist, mainEntity:{"@type":"ItemList",
+            itemListElement:exhibitions.map((show,i)=>({
+                "@type":"ListItem",position:i+1,url:site+show.url,
+                name:[show.title,show.venue,show.year].filter(Boolean).join(" – ")
+            }))}
+        })} />
+    </Fragment>
     <h1 class="mb-12 text-3xl font-light tracking-wide text-gray-900">
         {title}
     </h1>

@@ -1,5 +1,14 @@
 RewriteEngine On
 
+# Veraltete Adressen aus dem Google-Index.
+RewriteRule ^sitemap_index[.]xml$ https://svenvollbrecht.de/sitemap-index.xml [R=301,L]
+RewriteCond %{HTTP_HOST} ^(www\.)?svenvollbrecht\.com$ [NC]
+RewriteRule ^abtraum/?$ https://svenvollbrecht.de/en/works/albtraum/ [R=301,L]
+RewriteCond %{HTTP_HOST} ^(www\.)?svenvollbrecht\.com$ [NC]
+RewriteRule ^contact/?$ https://svenvollbrecht.de/en/contact/ [R=301,L]
+RewriteRule ^abtraum/?$ /de/works/albtraum/ [R=301,L]
+RewriteRule ^contact/?$ /de/contact/ [R=301,L]
+
 # .com ist der englische Einstieg. Auch alte Direktlinks behalten ihr Ziel.
 RewriteCond %{HTTP_HOST} ^(www\.)?svenvollbrecht\.com$ [NC]
 RewriteRule ^(?:(?:de|en)/)?about-me/?$ https://svenvollbrecht.de/en/about/ [R=301,L]

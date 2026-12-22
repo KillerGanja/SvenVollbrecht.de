@@ -1,4 +1,6 @@
 ---
+import { artist, jsonLd } from "../_identity";
+import { subject, summary } from "./_subjects";
 import Layout from "../../../layouts/Layout.astro";
 import { t } from "../../../utils/i18n";
 import { marked } from "marked";
@@ -81,9 +83,14 @@ const processedDescription = description
 
 const htmlContent = externalLinks(marked.parse(processedDescription, { breaks: true }) as string);
 
-const metaDescription =
-    excerpt(description) ||
-    `${seoTitle} – ${lang === "en" ? "work by" : "Werk von"} Sven Vollbrecht${year ? ` (${year})` : ""}${materials ? `, ${materials}` : ""}.`;
+const en = lang === "en";
+const topic = parent ? (en ? "Wall piece with toys" : "Wandobjekt mit Spielzeug") : subject(slug,en);
+const searchTitle = [seoTitle,topic || materials.split(",")[0] || year].filter(Boolean).join(" – ");
+const imageLabel = [seoTitle, materials || topic, year].filter(Boolean).join(", ");
+const metaDescription = excerpt([
+    seoTitle + (year ? " (" + year + ")" : "") + (en ? " by " : " von ") + artist.name + ".",
+    summary(slug,en) || (parent ? [materials,dimensions].filter(Boolean).join(" · ") : description || materials)
+].filter(Boolean).join(" "), 165);
 const metaImage = pickImage(frontmatter.cover_image, frontmatter.gallery_images);
 
 // Rundlauf: nach dem letzten Teil kommt wieder der erste, vor dem ersten der letzte
@@ -92,10 +99,10 @@ const prevPart = myIndex >= 0 && n > 1 ? siblings[(myIndex - 1 + n) % n] : null;
 const nextPart = myIndex >= 0 && n > 1 ? siblings[(myIndex + 1) % n] : null;
 ---
 
-<Layout title={seoTitle} description={metaDescription} image={metaImage}>
+<Layout title={searchTitle} description={metaDescription} image={metaImage}>
     <Fragment slot="head">
-        <script type="application/ld+json" set:html={JSON.stringify({
-          "@context": "https://schema.org",
+        <script type="application/ld+json" set:html={jsonLd({
+
           "@type": "VisualArtwork",
           "name": seoTitle,
           "image": new URL(metaImage, Astro.site).href,
@@ -103,11 +110,8 @@ const nextPart = myIndex >= 0 && n > 1 ? siblings[(myIndex + 1) % n] : null;
           "url": new URL(worksUrl(slug), Astro.site).href,
           "mainEntityOfPage": new URL(worksUrl(slug), Astro.site).href,
           "description": excerpt(description, 600) || metaDescription,
-          "artist": {
-            "@type": "Person",
-            "name": "Sven Vollbrecht",
-            "url": "https://svenvollbrecht.de"
-          },
+          "artist": artist,
+          "creator": artist,
           "isPartOf": parent
             ? { "@type": "CreativeWorkSeries", "name": parent.title, "url": `https://svenvollbrecht.de${worksUrl(parent.slug)}` }
             : undefined,
@@ -125,7 +129,7 @@ const nextPart = myIndex >= 0 && n > 1 ? siblings[(myIndex + 1) % n] : null;
                     <ImageGallery
                         images={frontmatter.gallery_images}
                         cover={frontmatter.cover_image}
-                        title={title}
+                        title={imageLabel}
                         lang={lang}
                         hideCover={!partOfSeries}
                         thumbSm={300}
@@ -135,7 +139,7 @@ const nextPart = myIndex >= 0 && n > 1 ? siblings[(myIndex + 1) % n] : null;
                     <WorkSlideshow
                         images={frontmatter.gallery_images}
                         cover={frontmatter.cover_image}
-                        title={title}
+                        title={imageLabel}
                         lang={lang}
                         prevHref={prevPart ? worksUrl(prevPart.slug) : ""}
                         nextHref={nextPart ? worksUrl(nextPart.slug) : ""}
