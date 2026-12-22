@@ -13,7 +13,7 @@ body_de: >-
 
   \
 
-  [E-Mail](mailto:studio@svenvollbrecht.de) | [Webseite](https://svenvollbrecht.de) | [Instagram](https://www.instagram.com/thevollbrecht/)
+  [E-Mail](mailto:studio@svenvollbrecht.de) | [Instagram](https://www.instagram.com/thevollbrecht/)
 body_en: >-
   **STUDIO**
 
@@ -25,7 +25,7 @@ body_en: >-
   [+49 179 7139508](tel:+491797139508)
 
 
-  [Email](mailto:studio@svenvollbrecht.de) | [Website](https://svenvollbrecht.de) | [Instagram](https://www.instagram.com/thevollbrecht/)
+  [Email](mailto:studio@svenvollbrecht.de) | [Instagram](https://www.instagram.com/thevollbrecht/)
 slug: contact
 lang: de
 ---
