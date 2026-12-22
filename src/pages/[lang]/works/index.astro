@@ -79,15 +79,15 @@ const title = t("nav_works", lang);
         works.length === 0 ? (
             <p class="text-gray-500">Noch keine Werke angelegt.</p>
         ) : (
-            <div class="grid grid-cols-2 gap-4 md:gap-8 md:grid-cols-3 xl:grid-cols-4">
+            <div class="grid grid-cols-2 gap-x-5 gap-y-9 md:gap-x-10 md:gap-y-14 md:grid-cols-3 xl:grid-cols-4">
                 {works.map((work, i) => (
                     <a href={work.url} class="group block work-tile">
-                        <div class="aspect-[4/5] overflow-hidden bg-gray-100">
+                        <div class="aspect-[3/4]">
                             {work.cover_image ? (
                                 <ResponsiveImage
                                     src={work.cover_image}
                                     alt=""
-                                    class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.025]"
+                                    class="h-full w-full object-contain object-bottom transition-opacity duration-200 group-hover:opacity-90"
                                     sizes="(min-width: 1280px) min(350px, 22vw), (min-width: 768px) 30vw, 46vw"
                                     loading={i < 4 ? "eager" : "lazy"}
                                     fetchpriority={i < 2 ? "high" : undefined}
@@ -98,7 +98,7 @@ const title = t("nav_works", lang);
                                 </div>
                             )}
                         </div>
-                        <span class="work-caption"><span>{work.title}</span>{work.year && <time>{work.year}</time>}</span>
+                        <span class="piece-label"><span>{work.title}</span>{work.year && <time>{work.year}</time>}</span>
                     </a>
                 ))}
             </div>
@@ -123,3 +123,31 @@ const title = t("nav_works", lang);
         } catch {}
     });
 </script>
+
+<style>
+    .piece-label {
+        display:flex;
+        align-items:baseline;
+        justify-content:space-between;
+        gap:.5rem;
+        margin-top:.8rem;
+        line-height:1.45;
+    }
+    .piece-label span {
+        font-size:clamp(1rem, 1.4vw, 1.125rem);
+        font-weight:500;
+        letter-spacing:-.012em;
+        overflow-wrap:anywhere;
+        text-wrap:balance;
+    }
+    time {
+        font-size:.875rem;
+        color:var(--color-gray-600);
+        font-variant-numeric:tabular-nums;
+    }
+    @media(max-width:639px) {
+        .piece-label {display:grid; gap:.1rem; margin-top:.55rem}
+        .piece-label span {font-size:clamp(.8125rem,3.8vw,1rem)}
+        time {font-size:.8125rem}
+    }
+</style>

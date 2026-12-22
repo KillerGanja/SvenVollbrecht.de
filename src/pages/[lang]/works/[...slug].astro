@@ -150,16 +150,16 @@ const nextPart = myIndex >= 0 && n > 1 ? siblings[(myIndex + 1) % n] : null;
         {/* Hauptwerk einer Serie: Uebersicht aller Teile */}
         {
             children.length > 0 && (
-                <ul class="mx-auto my-8 grid max-w-screen-xl grid-cols-2 gap-4 px-0 md:grid-cols-3 md:gap-8 xl:grid-cols-4">
+                <ul class="mx-auto my-8 grid max-w-screen-xl grid-cols-2 gap-5 px-0 md:grid-cols-3 md:gap-10 xl:grid-cols-4">
                     {children.map((part: any, i: number) => (
                         <li>
                             <a href={worksUrl(part.slug)} class="group block">
-                                <div class="aspect-[4/5] overflow-hidden bg-gray-100">
+                                <div class="aspect-[3/4]">
                                     {part.cover_image && (
                                         <ResponsiveImage
                                             src={part.cover_image}
                                             alt={`${frontmatter.title} – ${partLabel(frontmatter, part, i, lang)}`}
-                                            class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.025]"
+                                            class="h-full w-full object-contain object-bottom transition-opacity duration-200 group-hover:opacity-90"
                                             sizes="(min-width: 1280px) 25vw, (min-width: 768px) 33vw, 50vw"
                                             loading={i < 4 ? "eager" : "lazy"}
                                         />
@@ -173,24 +173,24 @@ const nextPart = myIndex >= 0 && n > 1 ? siblings[(myIndex + 1) % n] : null;
         }
 
         <!-- Centered Metadata Stack -->
-        <div class="mt-8 mb-9 text-center">
-            <h1 class="text-2xl sm:text-3xl font-semibold tracking-tight text-gray-900 mb-3">
+        <div class="mx-auto mt-9 mb-10 max-w-2xl text-center">
+            <h1 class="text-xl sm:text-2xl font-medium tracking-[-0.012em] text-gray-900">
                 {title}
             </h1>
             <div
-                class="space-y-1 text-gray-600 leading-relaxed"
+                class="mt-2 text-gray-600 leading-relaxed"
                 style="font-size: min(1rem, var(--metadata-font-size, 1rem));"
             >
-                {year && <p>{year}</p>}
-                {materials && <p>{materials}</p>}
-                {dimensions && <p>{dimensions}</p>}
+                {year && <p class="mb-4 text-sm tabular-nums">{year}</p>}
+                {materials && <p class="text-gray-800">{materials}</p>}
+                {dimensions && <p class="mt-1 text-sm">{dimensions}</p>}
             </div>
         </div>
 
         <!-- Left-aligned Description -->
         {
             htmlContent && description.trim() && (
-                <div class="mx-auto max-w-2xl px-4">
+                <div class="mx-auto max-w-2xl sm:px-4">
                     <div
                         class="prose prose-gray max-w-none text-left"
                         set:html={htmlContent}
