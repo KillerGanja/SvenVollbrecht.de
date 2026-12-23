@@ -50,4 +50,6 @@ cover_image: /uploads/holzstuhl-mit-dezenten-kaugummispuren.png
 display: slideshow
 gallery_images:
   - /uploads/holzstuhl-mit-dezenten-kaugummispuren.png
+  - /uploads/3fcd5ffa-3eb5-4784-b12e-b6abb1222ec9.mov
+  - /uploads/werk_haften_02.jpg
 ---
