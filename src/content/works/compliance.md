@@ -11,7 +11,7 @@ dimensions_de: 11 x 6 x 3 cm
 dimensions_en: 4.3 x 2.4 x 1.2 in.
 description_de: >-
   Ich besitze eine Domain, die niemand haben will.
-  *[gallery-weekend-berlin.com](https://gallery-weekend-berlin.com)* liegt seit
+  [gallery-weekend-berlin.com](https://gallery-weekend-berlin.com) liegt seit
   2024 in meiner Hand. Ich habe sie dem Gallery Weekend Berlin angeboten.
   Kostenlos, ohne Bedingung. Statt Dank kam Vorbehalt. Fragen nach Konditionen,
   nach Absicherung. Eine Schenkung, für die es kein Protokoll gibt.
@@ -32,7 +32,7 @@ description_de: >-
   Die Übergabe fand nicht statt. Auf meine Nachfragen kam keine Antwort mehr. Die Domain liegt weiter bei mir. Das Schweigen ist die einzige Antwort, die ich bekommen habe.
 description_en: >-
   I own a domain that nobody wants.
-  *[gallery-weekend-berlin.com](https://gallery-weekend-berlin.com)* has been in
+  [gallery-weekend-berlin.com](https://gallery-weekend-berlin.com) has been in
   my hands since 2024. I offered it to Gallery Weekend Berlin. Free of charge,
   no conditions. Instead of thanks came reservation. Questions about terms,
   about safeguards. A gift with no protocol for how to receive it.
