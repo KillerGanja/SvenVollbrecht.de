@@ -1,6 +1,6 @@
 ---
 title: Sven Vollbrecht und die Schenkung an das Gallery Weekend! (DE) von
-  Beatrice Kuhnert
+  Beatrice Kunath
 slug: schenkung-gallery-weekend
 medium: ZEITBLATT
 date: 2026-04-15
